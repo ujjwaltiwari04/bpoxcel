@@ -896,7 +896,7 @@ if (document.readyState === 'loading') {
 (function () {
   'use strict';
 
-  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXs-pwyKdEkpdBa65--luJEXLkddX7AM0C_VwT75aH_qUvQ4Sn21K-83qiLakf3a0E/exec';
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGqFduHDu50rSn2i-_qbZYt1_Q8cR4FDo2imab0C9gH-Y4sK78LZ-qLCjTnm8GGrw3/exec';
   var PHONE_REGEX = /^[\+]?[\d\s\-\(\)]{7,15}$/;
   var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -1276,14 +1276,29 @@ if (document.readyState === 'loading') {
         return;
       }
 
+      var cleanPath = window.location.pathname.replace(/\/+$/, '');
+      var pageName = cleanPath.split('/').pop() || 'jobs.html';
+      var jobSuffix = jobNo ? ' (Job ID: ' + jobNo + ')' : '';
+      var sourcePageVal = 'Job Board - ' + pageName + jobSuffix;
       var payload = {
         name: nameEl.value.trim(),
         location: locEl.value.trim(),
         phone: phoneEl.value.trim(),
         email: emailEl.value.trim(),
-        lookingFor: 'Job ID: ' + jobNo,
-        looking_for: 'Job ID: ' + jobNo, // Dual key for backend compatibility
-        sourcePage: 'Job Board - ' + (window.location.pathname.split('/').pop() || 'JobsPage')
+        job: jobNo,
+        lookingFor: 'Looking for a Job',
+        looking_for: 'Looking for a Job',
+        LookingFor: 'Looking for a Job',
+        source: sourcePageVal,
+        sourcePage: sourcePageVal,
+        source_page: sourcePageVal,
+        SourcePage: sourcePageVal,
+        'Source Page': sourcePageVal,
+        page: sourcePageVal,
+        pageSource: sourcePageVal,
+        page_source: sourcePageVal,
+        pageUrl: window.location.href,
+        url: window.location.href
       };
 
       fetch(APPS_SCRIPT_URL, {

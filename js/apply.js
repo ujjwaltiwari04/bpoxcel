@@ -7,7 +7,7 @@
   'use strict';
 
   // ── Google Apps Script Endpoint ──
-  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXs-pwyKdEkpdBa65--luJEXLkddX7AM0C_VwT75aH_qUvQ4Sn21K-83qiLakf3a0E/exec';
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGqFduHDu50rSn2i-_qbZYt1_Q8cR4FDo2imab0C9gH-Y4sK78LZ-qLCjTnm8GGrw3/exec';
 
   // ── 7-Day Submission Cache & Cookie Helpers ──
   var SUBMISSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days (1 week)
@@ -107,9 +107,27 @@
     
     // Parse source parameter (e.g., ?source=whatsapp, ?source=instagram, ?source=physical-resources)
     var rawSource = searchParams.get('source');
-    var source = 'website'; // Default source
-    if (rawSource && rawSource.trim() !== '') {
-      source = rawSource.trim().toLowerCase();
+    var sourceParam = (rawSource && rawSource.trim() !== '') ? rawSource.trim() : '';
+
+    // Parse referrer for additional attribution when no explicit source is given
+    var referrerInfo = '';
+    try {
+      if (document.referrer) {
+        var refUrl = new URL(document.referrer);
+        if (refUrl.hostname === window.location.hostname) {
+          referrerInfo = refUrl.pathname.replace(/\/+$/, '').split('/').pop() || 'Homepage';
+        } else {
+          referrerInfo = refUrl.hostname.replace(/^www\./, '');
+        }
+      }
+    } catch (e) {}
+
+    // Build human-readable, descriptive source page
+    var sourcePage = 'Apply Page';
+    if (sourceParam) {
+      sourcePage = 'Apply Page - ' + sourceParam;
+    } else if (referrerInfo) {
+      sourcePage = 'Apply Page - from ' + referrerInfo;
     }
 
     // Parse job parameter (e.g., ?job=customer-support-001)
@@ -120,7 +138,10 @@
     }
 
     return {
-      source: source,
+      rawSource: sourceParam,
+      source: sourcePage,
+      sourcePage: sourcePage,
+      referrer: referrerInfo,
       job: job
     };
   }
@@ -390,6 +411,9 @@
         }
 
         // Form is valid! Build application data payload object
+        var jobSuffix = params.job ? ' (Job: ' + params.job + ')' : '';
+        var baseSource = params.sourcePage || (params.rawSource ? 'Apply Page - ' + params.rawSource : 'Apply Page');
+        var sourcePageVal = baseSource + jobSuffix;
         var applicationData = {
           name: nameVal,
           phone: phoneVal,
@@ -399,11 +423,22 @@
           totalExperience: priorExpVal === 'YES' ? totalExpVal : '',
           qualification: qualVal,
           availability: availVal,
-          source: params.source,
+          source: sourcePageVal,
+          sourcePage: sourcePageVal,
+          source_page: sourcePageVal,
+          SourcePage: sourcePageVal,
+          'Source Page': sourcePageVal,
+          page: sourcePageVal,
+          pageSource: sourcePageVal,
+          page_source: sourcePageVal,
+          campaignSource: params.rawSource || (params.referrer ? 'Referrer: ' + params.referrer : 'Direct'),
+          campaign_source: params.rawSource || (params.referrer ? 'Referrer: ' + params.referrer : 'Direct'),
+          pageUrl: window.location.href,
+          url: window.location.href,
           job: params.job,
-          lookingFor: params.job || 'Dedicated Job Application',
-          looking_for: params.job || 'Dedicated Job Application',
-          sourcePage: 'Apply Page - ' + (params.source || 'Website')
+          lookingFor: 'Looking for a Job',
+          looking_for: 'Looking for a Job',
+          LookingFor: 'Looking for a Job'
         };
 
         // Visual loading state
@@ -424,63 +459,51 @@
           return;
         }
 
-        try {
-          // If APPS_SCRIPT_URL is not set yet, fallback gracefully for local testing
-          if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
-            console.warn('Apps Script URL is not configured yet. Simulating success for local preview.', applicationData);
-            setTimeout(function () {
-              markAsSubmitted(phoneVal);
-              if (formCard) formCard.classList.add('hidden');
-              if (successCard) {
-                successCard.classList.remove('hidden');
-                successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }
-            }, 600);
-            return;
-          }
-
-          // Real fetch POST request to Google Apps Script Web App
-          // Note: Avoid custom Content-Type header like application/json to prevent CORS preflight blocking in browsers
-          var response = await fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            body: JSON.stringify(applicationData)
-          });
-
-          var responseText = await response.text();
-          var result = {};
-          try {
-            result = JSON.parse(responseText);
-          } catch (jsonErr) {
-            console.error('Non-JSON response received from Google Apps Script:', responseText);
-            throw new Error('Server returned an invalid non-JSON response.');
-          }
-
-          if (result && result.success) {
+        // If APPS_SCRIPT_URL is not set yet, fallback gracefully for local testing
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+          console.warn('Apps Script URL is not configured yet. Simulating success for local preview.', applicationData);
+          setTimeout(function () {
             markAsSubmitted(phoneVal);
             if (formCard) formCard.classList.add('hidden');
             if (successCard) {
               successCard.classList.remove('hidden');
               successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-          } else {
-            throw new Error((result && result.message) || 'Unable to submit application. Please try again.');
-          }
-
-        } catch (err) {
-          console.error('Application submission error:', err);
-          
-          // Reset button state
-          if (submitBtn) submitBtn.disabled = false;
-          if (submitBtnText) submitBtnText.textContent = 'Apply Now';
-          if (submitBtnSpinner) submitBtnSpinner.classList.add('hidden');
-
-          // Show server error message
-          if (serverErrorBanner) {
-            serverErrorBanner.textContent = 'Unable to submit your application right now. Please try again.';
-            serverErrorBanner.classList.remove('hidden');
-            serverErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
+          }, 600);
+          return;
         }
+
+        // Real fetch POST request to Google Apps Script Web App
+        // mode: 'no-cors' prevents browser CORS blocking on Google Apps Script 302 redirects
+        fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(applicationData)
+        })
+          .then(function () {
+            markAsSubmitted(phoneVal);
+            if (formCard) formCard.classList.add('hidden');
+            if (successCard) {
+              successCard.classList.remove('hidden');
+              successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          })
+          .catch(function (err) {
+            console.error('Application submission error:', err);
+
+            // Reset button state
+            if (submitBtn) submitBtn.disabled = false;
+            if (submitBtnText) submitBtnText.textContent = 'Apply Now';
+            if (submitBtnSpinner) submitBtnSpinner.classList.add('hidden');
+
+            // Show server error message
+            if (serverErrorBanner) {
+              serverErrorBanner.textContent = (err && err.message) ? err.message : 'Unable to submit your application right now. Please try again.';
+              serverErrorBanner.classList.remove('hidden');
+              serverErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
       });
     }
   });

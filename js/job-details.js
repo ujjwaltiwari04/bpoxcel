@@ -16,7 +16,7 @@
   var SPREADSHEET_ID = '1B96_0hldq1BLyAsoyWmpIO5TTDmuDgt43MKzb_vIuIY';
   var SHEET_NAME     = 'JobsDatabase';
   var CSV_URL        = 'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(SHEET_NAME);
-  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXs-pwyKdEkpdBa65--luJEXLkddX7AM0C_VwT75aH_qUvQ4Sn21K-83qiLakf3a0E/exec';
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGqFduHDu50rSn2i-_qbZYt1_Q8cR4FDo2imab0C9gH-Y4sK78LZ-qLCjTnm8GGrw3/exec';
 
   var PHONE_REGEX = /^[\+]?[\d\s\-\(\)]{7,15}$/;
   var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -990,14 +990,29 @@
           return;
         }
 
+        var cleanPath = window.location.pathname.replace(/\/+$/, '');
+        var pageIdentifier = cleanPath.split('/').pop() || 'job-details.html';
+        var sourcePageVal = 'Job Details - ' + (lookingForText || pageIdentifier);
         var payload = {
           name: nameEl.value.trim(),
           location: locEl.value.trim(),
           phone: phoneEl.value.trim(),
           email: emailEl ? emailEl.value.trim() : '',
-          lookingFor: lookingForText,
-          looking_for: lookingForText,
-          sourcePage: 'Job Details - ' + lookingForText
+          job: lookingForText,
+          role: lookingForText,
+          lookingFor: 'Looking for a Job',
+          looking_for: 'Looking for a Job',
+          LookingFor: 'Looking for a Job',
+          source: sourcePageVal,
+          sourcePage: sourcePageVal,
+          source_page: sourcePageVal,
+          SourcePage: sourcePageVal,
+          'Source Page': sourcePageVal,
+          page: sourcePageVal,
+          pageSource: sourcePageVal,
+          page_source: sourcePageVal,
+          pageUrl: window.location.href,
+          url: window.location.href
         };
 
         fetch(APPS_SCRIPT_URL, {

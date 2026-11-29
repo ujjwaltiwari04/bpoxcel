@@ -72,7 +72,7 @@
 
   // ── Constants ──
   var POPUP_DELAY = 3000; // 3 seconds
-  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXs-pwyKdEkpdBa65--luJEXLkddX7AM0C_VwT75aH_qUvQ4Sn21K-83qiLakf3a0E/exec';
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGqFduHDu50rSn2i-_qbZYt1_Q8cR4FDo2imab0C9gH-Y4sK78LZ-qLCjTnm8GGrw3/exec';
   var PHONE_REGEX = /^[\+]?[\d\s\-\(\)]{7,15}$/;
   var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -379,6 +379,7 @@
         return;
       }
 
+      var sourcePageVal = 'Homepage';
       var payload = {
         name: nameEl.value.trim(),
         location: locEl.value.trim(),
@@ -386,7 +387,17 @@
         email: emailEl.value.trim(),
         lookingFor: lookingEl.value,
         looking_for: lookingEl.value, // Dual key for backend compatibility
-        sourcePage: 'Homepage'
+        LookingFor: lookingEl.value,
+        source: sourcePageVal,
+        sourcePage: sourcePageVal,
+        source_page: sourcePageVal,
+        SourcePage: sourcePageVal,
+        'Source Page': sourcePageVal,
+        page: sourcePageVal,
+        pageSource: sourcePageVal,
+        page_source: sourcePageVal,
+        pageUrl: window.location.href,
+        url: window.location.href
       };
 
       fetch(APPS_SCRIPT_URL, {
