@@ -34,11 +34,11 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/tailwind.min.css?v=20261224c" />
-  <link rel="stylesheet" href="css/style.min.css?v=20261224c" />
-  <link rel="stylesheet" href="css/popup.min.css?v=20261224c" />
+  <link rel="stylesheet" href="css/tailwind.min.css?v=20261224d" />
+  <link rel="stylesheet" href="css/style.min.css?v=20261224d" />
+  <link rel="stylesheet" href="css/popup.min.css?v=20261224d" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -215,14 +215,14 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div class="absolute left-0 mt-2 w-60 rounded-2xl bg-white shadow-sm border border-gray-100 p-1.5 nav-more-panel opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+          <div class="absolute left-0 mt-2 w-60 rounded-2xl bg-white shadow-xl border border-gray-100 p-1.5 nav-more-panel opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
           <a href="blog" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-brand-light hover:text-brand-cyan transition-colors rounded-xl">Blog &amp; Resources</a>
           <a href="success-stories" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-brand-light hover:text-brand-cyan transition-colors rounded-xl">Success Stories</a>
           </div>
         </div>
         <a href="tel:+918588931044" class="hidden xl:block text-sm font-semibold text-brand-blue whitespace-nowrap">Job seekers: +91 85889 31044</a>
         <a href="contact"
-          class="ml-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-blue hover:opacity-90 transition-opacity">
+          class="ml-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-brand-cyan to-brand-blue hover:opacity-90 transition-opacity shadow-sm hover:shadow-md">
           Contact Us
         </a>
       </nav>
@@ -256,7 +256,7 @@
           </div>
         </div>
         <a href="contact"
-          class="text-sm font-semibold text-brand-cyan border border-brand-cyan rounded-xl px-4 py-2 text-center hover:bg-brand-cyan hover:text-white transition-colors mt-2">Contact
+          class="text-sm font-semibold text-brand-cyan border border-brand-cyan rounded-full px-4 py-2 text-center hover:bg-brand-cyan hover:text-white transition-colors mt-2">Contact
           Us</a>
       </nav>
     </div>
@@ -270,134 +270,172 @@
       <div class="grid lg:grid-cols-2 gap-14 items-center">
         <!-- Text -->
         <div>
-          <p class="fade-up text-sm font-semibold mb-4" style="color:#0e7490">Recruitment consultancy &middot; Sector-18, Gurugram</p>
-          <h1 class="fade-up delay-1 text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.15] text-gray-900 mb-6">
-            We hire people for BPO, IT and service roles across Delhi NCR
+          <span
+            class="fade-up inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-brand-light text-brand-cyan mb-6">
+            Gurugram, Delhi NCR &nbsp;·&nbsp; India
+          </span>
+          <h1
+            class="fade-up delay-1 text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.18] text-gray-900 mb-6">
+            We hire people for BPO, IT and service roles across <span class="gradient-text">Delhi NCR</span>
           </h1>
 
+          <!-- Mobile-only logo and hero box (shows under tagline & heading in mobile/tablet) -->
+          <div class="fade-up delay-2 lg:hidden flex justify-center mt-8 mb-10 hero-logo-box-wrapper">
+            <div class="relative animate-float-slow max-w-full">
+              <!-- Decorative rings -->
+              <div class="hidden sm:block absolute -inset-6 rounded-full border-2 border-brand-cyan/15 animate-spin-slow"></div>
+              <div class="hidden sm:block absolute -inset-12 rounded-full border border-brand-blue/8 animate-spin-slow" style="animation-direction: reverse; animation-duration: 20s;"></div>
+              <div
+                class="w-64 h-64 sm:w-80 sm:h-80 rounded-3xl overflow-hidden bg-gradient-to-br from-brand-light to-white shadow-2xl flex items-center justify-center p-6 sm:p-8 mx-auto">
+                <img width="617" height="404" src="images/logo.webp" alt="BPOXCEL - Recruitment and Workforce Solutions"
+                  class="w-full h-auto object-contain drop-shadow-xl hero-logo-spin" />
+              </div>
+              <!-- Floating badges -->
+              <div
+                class="absolute -bottom-3 left-0 sm:-bottom-4 sm:-left-6 bg-white rounded-2xl shadow-xl px-3 py-2 sm:px-4 sm:py-3 flex items-center gap-2 sm:gap-3 border border-gray-100 mobile-badge-left">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-gray-800">Candidates never pay a fee</p>
+                  <p class="text-[10px] text-gray-500">Delhi NCR &amp; Punjab</p>
+                </div>
+              </div>
+              <div
+                class="absolute -top-3 right-0 sm:-top-4 sm:-right-6 bg-white rounded-2xl shadow-xl px-3 py-2 sm:px-4 sm:py-3 flex items-center gap-2 sm:gap-3 border border-gray-100 mobile-badge-right">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-cyan-100 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-gray-800">Free for job seekers</p>
+                  <p class="text-[10px] text-gray-500">Salary stated upfront</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <p class="fade-up delay-2 text-base sm:text-lg text-gray-600 leading-relaxed mb-4 max-w-xl">
-            BPOXCEL is a recruitment consultancy in Sector-18, Gurugram. For six years we have helped
-            employers fill roles in BPO, IT, hospitality, aviation, banking, finance and healthcare &mdash;
-            and helped candidates in Delhi NCR and Punjab get those jobs.
+            BPOXCEL is a recruitment &amp; workforce solutions company based in <strong
+              class="text-gray-800">Gurugram, Haryana</strong>. We deliver end-to-end hiring consultancy, outsourcing
+            projects, and workforce solutions for companies hiring across Delhi NCR and Punjab.
           </p>
 
-          <p class="fade-up delay-2 text-sm sm:text-base text-gray-500 leading-relaxed mb-8 max-w-lg">
-            Tell us the role and how many people you need. We source and screen candidates, coordinate
-            interviews, and stay involved until they join. Looking for work instead? The current
-            openings are on the jobs page.
+          <p class="fade-up delay-2 text-sm sm:text-base text-gray-500 mb-8 max-w-lg">
+            Serving BPO, IT, Hospitality, Aviation, Banking, Finance &amp; Healthcare industries with <strong
+              class="text-brand-cyan">6 years of focused expertise</strong>.
           </p>
 
-          <div class="fade-up delay-3 flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center mb-6">
-            <a href="jobs"
-              class="w-full sm:w-auto px-7 py-3.5 rounded-lg text-sm font-semibold text-center text-white bg-brand-blue hover:opacity-90 transition-opacity">
-              Find a job
+          <p class="fade-up delay-2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 border border-green-200 text-sm font-semibold text-green-800 mb-6">Candidates never pay us a fee. If anyone asks for money in our name, call us on <a class="underline whitespace-nowrap" href="tel:+918588931044">+91 85889 31044</a>.</p>
+          <!-- Row 1: General Brand Actions -->
+          <div class="fade-up delay-3 flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center mb-4">
+            <a href="/contact"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-semibold text-center text-white bg-gradient-to-r from-brand-cyan to-brand-blue shadow-md hover:shadow-lg hover:opacity-90 transition-all">
+              Contact Us
             </a>
-            <a href="employers"
-              class="w-full sm:w-auto px-7 py-3.5 rounded-lg text-sm font-semibold text-center text-brand-blue border-2 border-brand-blue hover:bg-brand-light transition-colors">
-              Hire staff
+            <a href="/services"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-semibold text-center text-brand-blue border-2 border-brand-cyan hover:bg-brand-light transition-colors">
+              Our Services
             </a>
           </div>
 
-          <p class="no-fee-note fade-up delay-3 mb-8 max-w-xl">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.6-2A9.6 9.6 0 0112 21a9.6 9.6 0 01-8.6-11A12.6 12.6 0 0112 3a12.6 12.6 0 018.6 7z"/></svg>
-            <span>Candidates never pay us a fee. If anyone asks for money in our name, call us on <a class="underline" href="tel:+918588931044">+91 85889 31044</a>.</span>
-          </p>
+          <!-- Row 2: Direct Portal Action Buttons (Candidate & Employer Hub) -->
+          <div class="fade-up delay-4 portal-btn-wrapper items-stretch sm:items-center max-w-xl mb-6">
+            
+            <!-- Primary Button: Apply for a Job (Candidate) -->
+            <a href="/jobs"
+              class="apply-job-btn group inline-flex items-center justify-center gap-3 px-5 sm:px-6 py-3.5 rounded-full text-sm font-bold text-white shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+              <div class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0 shadow-inner">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="sm:whitespace-nowrap text-center">Apply for a Job</span>
+              <svg class="w-4 h-4 text-cyan-200 group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <!-- Secondary Button: Partner with Us (Employer) -->
+            <a href="/employers"
+              class="partner-employer-btn group inline-flex items-center justify-center gap-3 px-5 sm:px-6 py-3.5 rounded-full text-sm font-bold text-gray-900 bg-white border-2 border-brand-cyan/40 hover:border-brand-cyan shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+              <div class="w-7 h-7 rounded-full bg-brand-light flex items-center justify-center text-brand-cyan shrink-0 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <span class="sm:whitespace-nowrap text-center">Looking for Employees? Partner with Us</span>
+              <svg class="w-4 h-4 text-brand-cyan group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+          </div>
+
           <!-- Stats row -->
           <div class="fade-up delay-5 mt-8 grid grid-cols-3 gap-2 sm:gap-6 items-start pt-6 border-t border-gray-100/80 max-w-xl">
             <div class="text-center sm:text-left">
-              <p class="text-2xl sm:text-3xl font-extrabold accent-text" data-target="6" data-suffix="+">6+</p>
-              <p class="text-[11px] sm:text-xs text-gray-500 font-medium mt-0.5 leading-tight">Years in business</p>
+              <p class="text-2xl sm:text-3xl font-extrabold gradient-text" data-target="6" data-suffix="+">6+</p>
+              <p class="text-[11px] sm:text-xs text-gray-500 font-medium mt-0.5 leading-tight">Years Experience</p>
             </div>
             <div class="text-center sm:text-left border-l border-gray-200 pl-3 sm:pl-6">
-              <p class="text-2xl sm:text-3xl font-extrabold accent-text" data-target="7">7</p>
-              <p class="text-[11px] sm:text-xs text-gray-500 font-medium mt-0.5 leading-tight">Industries we recruit for</p>
+              <p class="text-2xl sm:text-3xl font-extrabold gradient-text" data-target="7">7</p>
+              <p class="text-[11px] sm:text-xs text-gray-500 font-medium mt-0.5 leading-tight">Industries Served</p>
             </div>
             <div class="text-center sm:text-left border-l border-gray-200 pl-3 sm:pl-6">
-              <p class="text-2xl sm:text-3xl font-extrabold accent-text" data-target="5">5</p>
-              <p class="text-[11px] sm:text-xs text-gray-500 font-medium mt-0.5 leading-tight">Services for employers</p>
+              <p class="text-2xl sm:text-3xl font-extrabold gradient-text" data-target="5">5</p>
+              <p class="text-[11px] sm:text-xs text-gray-500 font-medium mt-0.5 leading-tight">Core Services</p>
             </div>
           </div>
         </div>
-        <!-- Fact panel -->
-        <div class="fade-up delay-2 flex justify-center lg:justify-end py-4">
-          <div class="float-wrap w-full max-w-md">
-            <div class="float-ring" aria-hidden="true"></div><div class="float-ring float-ring-2" aria-hidden="true"></div>
-          <div class="float-card w-full p-8">
-            <img width="617" height="404" src="images/logo.webp" alt="BPOXCEL logo" class="h-14 w-auto object-contain mb-6" />
-            <ul class="text-sm">
-              <li class="border-t border-gray-100 pt-4 pb-4">
-                <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Office</p>
-                <p class="font-semibold text-gray-900">3rd Floor, near Passport Office, Sector-18, Gurugram</p>
-              </li>
-              <li class="border-t border-gray-100 pt-4 pb-4">
-                <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Hiring for</p>
-                <p class="font-semibold text-gray-900">BPO, IT, hospitality, aviation, banking, finance, healthcare</p>
-              </li>
-              <li class="border-t border-gray-100 pt-4 pb-4">
-                <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Candidates from</p>
-                <p class="font-semibold text-gray-900">Delhi NCR and Punjab</p>
-              </li>
-              <li class="border-t border-gray-100 pt-4">
-                <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Office hours</p>
-                <p class="font-semibold text-gray-900">Monday to Saturday, 10am&ndash;7pm</p>
-              </li>
-            </ul>
+        <!-- Desktop Illustration (hidden on mobile/tablet, shown on desktop lg) -->
+        <div class="fade-up delay-2 hidden lg:flex justify-center lg:justify-end">
+          <div class="relative animate-float-slow">
+            <!-- Decorative rings -->
+            <div class="absolute -inset-6 rounded-full border-2 border-brand-cyan/15 animate-spin-slow"></div>
+            <div class="absolute -inset-12 rounded-full border border-brand-blue/8 animate-spin-slow" style="animation-direction: reverse; animation-duration: 20s;"></div>
+            <div
+              class="w-72 h-72 sm:w-96 sm:h-96 rounded-3xl overflow-hidden bg-gradient-to-br from-brand-light to-white shadow-2xl flex items-center justify-center p-8">
+              <img width="617" height="404" src="images/logo.webp" alt="BPOXCEL - Recruitment and Workforce Solutions"
+                class="w-full h-auto object-contain drop-shadow-xl hero-logo-spin" />
+            </div>
+            <!-- Floating badges -->
+            <div
+              class="absolute -bottom-4 -left-6 bg-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-3 border border-gray-100">
+              <div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center">
+                <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-gray-800">Candidates never pay a fee</p>
+                <p class="text-[10px] text-gray-500">Delhi NCR &amp; Punjab</p>
+              </div>
+            </div>
+            <div
+              class="absolute -top-4 -right-6 bg-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-3 border border-gray-100">
+              <div class="w-9 h-9 rounded-full bg-cyan-100 flex items-center justify-center">
+                <svg class="w-5 h-5 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-gray-800">Free for job seekers</p>
+                <p class="text-[10px] text-gray-500">Salary stated upfront</p>
+              </div>
+            </div>
           </div>
-            <div class="float-badge float-badge-bl" aria-hidden="true"><div class="float-badge-ic float-badge-ic-green"><svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></div><div><b>Candidates never pay a fee</b><span>Free for job seekers</span></div></div>
-            <div class="float-badge float-badge-tr" aria-hidden="true"><div class="float-badge-ic float-badge-ic-cyan"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><div><b>1,500+ candidates</b><span>in our pool</span></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Client logos + current openings preview -->
-  <section class="py-16 bg-white border-b border-gray-100" aria-labelledby="clients-heading">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <p class="eyebrow mb-3">Employers we have hired for</p>
-      <h2 id="clients-heading" class="text-2xl sm:text-3xl mb-8">Named clients, not stock claims</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center">
-          <div class="flex items-center justify-center h-16 px-3"><img width="286" height="80" src="images/clients/cordelia-cruises.webp" alt="Cordelia Cruises logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="305" height="80" src="images/clients/magicpin.webp" alt="Magicpin logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="237" height="80" src="images/clients/frankfinn.webp" alt="Frankfinn logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="209" height="80" src="images/clients/ht-media.webp" alt="HT Media Group logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="233" height="80" src="images/clients/reboot-xp.webp" alt="Reboot XP logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="407" height="80" src="images/clients/asian-paints.webp" alt="Asian Paints logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="160" height="80" src="images/clients/vertex-global-services.webp" alt="Vertex Global Services logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="123" height="80" src="images/clients/galactic-client-services.webp" alt="Galactic Client Services logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="454" height="80" src="images/clients/datalogic.webp" alt="Datalogic logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="433" height="80" src="images/clients/radical-minds.webp" alt="Radical Minds Technologies logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-          <div class="flex items-center justify-center h-16 px-3"><img width="306" height="80" src="images/clients/cogent.webp" alt="Cogent logo" class="client-logo max-h-8 max-w-full w-auto object-contain" loading="lazy" /></div>
-      </div>
-      <div class="grid grid-cols-3 gap-4 max-w-3xl mt-10 pt-8 border-t border-gray-100">
-        <div><p class="text-2xl sm:text-3xl font-semibold accent-text">1,500+</p><p class="text-sm text-gray-500 mt-1">candidates in our pool</p></div>
-        <div><p class="text-2xl sm:text-3xl font-semibold accent-text">15+</p><p class="text-sm text-gray-500 mt-1">recruiters</p></div>
-        <div><p class="text-2xl sm:text-3xl font-semibold accent-text">25+</p><p class="text-sm text-gray-500 mt-1">companies hiring through us</p></div>
-      </div>
-      <p class="text-sm text-gray-500 mt-6">Client names and logos as shown on our <a class="underline" href="employers">employers page</a>.</p>
-    </div>
-  </section>
-
-  <section class="py-20" aria-labelledby="openings-heading">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 items-start">
-        <div>
-          <p class="eyebrow mb-3">Current openings</p>
-          <h2 id="openings-heading" class="text-3xl sm:text-4xl mb-5">See the live roles, with pay stated upfront</h2>
-          <p class="text-gray-600 leading-relaxed mb-6 max-w-xl">Openings change as roles fill, so the jobs page is the current list. Each listing states the role, location, salary and experience needed before you apply &mdash; and applying is free for candidates.</p>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <a href="jobs" class="btn-primary">See current openings</a>
-            <a href="apply" class="btn-secondary">Apply for a job</a>
-          </div>
-        </div>
-        <div class="hairline-card p-8">
-          <h3 class="font-semibold text-lg mb-4">Typical salary bands we hire at</h3>
-          <ul class="text-sm">
-            <li class="salary-row border-t border-gray-100 py-4 flex items-baseline justify-between gap-4"><span>Domestic voice and support roles</span><strong class="whitespace-nowrap">&#8377;15,000&ndash;25,000<span class="font-medium text-gray-500">/month</span></strong></li>
-            <li class="salary-row border-t border-b border-gray-100 py-4 flex items-baseline justify-between gap-4"><span>International voice, technical support and premium BPO roles</span><strong class="whitespace-nowrap">&#8377;25,000&ndash;45,000<span class="font-medium text-gray-500">/month</span></strong></li>
-          </ul>
-          <p class="text-sm text-gray-500 mt-4">Bands as stated in our jobs FAQ; the exact salary for each role is on its listing and depends on experience and communication skills.</p>
         </div>
       </div>
     </div>
@@ -406,23 +444,23 @@
   <!-- ============================================================
      ABOUT SECTION
   ============================================================ -->
-  <section id="about" class="py-24 bg-gray-50 overflow-hidden">
+  <section id="about" class="py-24 bg-gray-50">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-16 items-center">
         <!-- Visual card -->
         <div class="relative reveal reveal-left">
-          <div class="bg-white rounded-lg p-10 border border-gray-200">
+          <div class="bg-white rounded-3xl shadow-xl p-10 border border-gray-100">
             <div class="flex items-center gap-4 mb-8">
               <div
-                class="w-14 h-14 rounded-lg bg-brand-blue flex items-center justify-center">
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-cyan to-brand-blue flex items-center justify-center shadow-md">
                 <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
               </div>
               <div>
-                <h3 class="font-bold text-gray-900 text-lg">The basics</h3>
-                <p class="text-sm font-medium" style="color:#0e7490">BPOXCEL, Gurugram &mdash; since 2019</p>
+                <h3 class="font-bold text-gray-900 text-lg">Who We Are</h3>
+                <p class="text-sm text-brand-cyan font-medium">BPOXCEL, Gurugram</p>
               </div>
             </div>
             <ul class="space-y-4">
@@ -434,7 +472,8 @@
                       clip-rule="evenodd" />
                   </svg>
                 </span>
-                <p class="text-sm text-gray-600">Recruiting since 2019, mostly for BPO and customer-service teams, plus IT, hospitality, aviation, banking, finance and healthcare roles</p>
+                <p class="text-sm text-gray-600">6+ years of deep industry expertise in recruitment and workforce
+                  management</p>
               </li>
               <li class="flex items-start gap-3">
                 <span class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-brand-light flex items-center justify-center">
@@ -444,7 +483,8 @@
                       clip-rule="evenodd" />
                   </svg>
                 </span>
-                <p class="text-sm text-gray-600">Bulk hiring when a process needs a whole batch, and one-off hiring for harder-to-fill roles</p>
+                <p class="text-sm text-gray-600">Specialized in high-volume hiring, niche talent sourcing, and
+                  end-to-end placement</p>
               </li>
               <li class="flex items-start gap-3">
                 <span class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-brand-light flex items-center justify-center">
@@ -454,7 +494,8 @@
                       clip-rule="evenodd" />
                   </svg>
                 </span>
-                <p class="text-sm text-gray-600">Candidates sourced across Delhi NCR and Punjab; outsourcing projects taken on for employers who need a team run for them</p>
+                <p class="text-sm text-gray-600">Strategic outsourcing partner with robust operations across Delhi NCR
+                  and India</p>
               </li>
               <li class="flex items-start gap-3">
                 <span class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-brand-light flex items-center justify-center">
@@ -464,7 +505,8 @@
                       clip-rule="evenodd" />
                   </svg>
                 </span>
-                <p class="text-sm text-gray-600">Candidates are screened for skills and communication, and their documents checked, before they reach an interview</p>
+                <p class="text-sm text-gray-600">Smart hiring to streamline hiring pipelines and business
+                  processes</p>
               </li>
             </ul>
             <!-- Address -->
@@ -479,32 +521,38 @@
               3rd Floor, Near Passport Office, Sec-18, Gurugram, Haryana, India
             </div>
           </div>
+          <!-- Decoration -->
+          <div
+            class="absolute -bottom-4 -right-4 w-24 h-24 rounded-2xl bg-gradient-to-br from-brand-cyan/20 to-brand-blue/10 -z-10">
+          </div>
         </div>
         <!-- Text -->
-        <div class="reveal reveal-right min-w-0">
-          <p class="text-sm font-semibold mb-4" style="color:#0e7490">How working with us goes</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6 leading-tight">From job description to joining date</h2>
-          <ol class="space-y-4 mb-8">
-            <li class="flex gap-4">
-              <span class="font-extrabold text-brand-blue">1.</span>
-              <p class="text-gray-600 leading-relaxed min-w-0"><strong class="text-gray-800">We scope the role with you</strong> &mdash; job profile, salary band, shift timings, how many people and by when.</p>
-            </li>
-            <li class="flex gap-4">
-              <span class="font-extrabold text-brand-blue">2.</span>
-              <p class="text-gray-600 leading-relaxed min-w-0"><strong class="text-gray-800">We source and screen.</strong> Candidates are checked for skills and communication, and their documents verified, before anyone is shortlisted.</p>
-            </li>
-            <li class="flex gap-4">
-              <span class="font-extrabold text-brand-blue">3.</span>
-              <p class="text-gray-600 leading-relaxed min-w-0"><strong class="text-gray-800">You interview a shortlist,</strong> not a pile of CVs. We coordinate the interviews and help with offer negotiation.</p>
-            </li>
-            <li class="flex gap-4">
-              <span class="font-extrabold text-brand-blue">4.</span>
-              <p class="text-gray-600 leading-relaxed min-w-0"><strong class="text-gray-800">We stay on it until they join,</strong> including onboarding support for the new hires.</p>
-            </li>
-          </ol>
-          <a href="contact"
-            class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:opacity-80 transition-opacity">
-            Talk to us about a role
+        <div class="reveal reveal-right">
+          <span class="inline-block text-xs font-semibold tracking-widest uppercase text-brand-cyan mb-4">About
+            BPOXCEL</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6 section-accent text-left leading-tight">
+            Building Stronger Workforces,<br />One Placement at a Time
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-5">
+            BPOXCEL is a Gurugram-based recruitment and workforce solutions company with over <strong
+              class="text-gray-800">6 years of industry experience</strong>. Headquartered near Passport Office,
+            Sector-18, Gurugram, we have been a trusted growth partner for businesses across Delhi NCR and throughout
+            India.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-5">
+            We specialize in end-to-end recruitment — from talent identification and screening to final onboarding —
+            ensuring businesses get the right people at the right time. Our outsourcing capabilities allow companies to
+            delegate non-core functions with confidence, backed by experienced professionals and streamlined processes.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-8">
+            Beyond traditional staffing, BPOXCEL integrates <strong class="text-gray-800">smart hiring
+              solutions</strong> into client workflows, helping organizations automate candidate screening and
+            candidate engagement. Our business-first approach ensures that every solution we deliver is aligned with
+            measurable outcomes for our clients.
+          </p>
+          <a href="/contact"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-brand-cyan hover:text-brand-blue transition-colors">
+            Work with us
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -517,77 +565,92 @@
   <!-- ============================================================
      VISION SECTION
   ============================================================ -->
-  <section id="vision" class="py-24 bg-brand-blue relative overflow-hidden">
+  <section id="vision"
+    class="py-24 bg-gradient-to-br from-brand-blue via-[#0e4472] to-[#0891b2] relative overflow-hidden">
+    <!-- Background decoration -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 left-0 w-96 h-96 rounded-full bg-white blur-3xl -translate-x-1/2 -translate-y-1/2">
+      </div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-white blur-3xl translate-x-1/2 translate-y-1/2">
+      </div>
+    </div>
     <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
-      <div class="mb-14 reveal reveal-up max-w-2xl">
-        <p class="text-sm font-semibold text-cyan-300 mb-4">What we actually do</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Hiring, screening and outsourcing &mdash; without the jargon</h2>
-        <p class="text-cyan-100 text-base leading-relaxed">
-          Most of our work is unglamorous and practical: finding people for support, sales and
-          operations teams, checking they can do the job, and getting them through the door.
+      <div class="text-center mb-14 reveal reveal-up">
+        <span class="inline-block text-xs font-semibold tracking-widest uppercase text-cyan-300 mb-4">Our Vision</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">The Future We Are Building</h2>
+        <p class="text-cyan-100 max-w-2xl mx-auto text-base leading-relaxed">
+          We envision a world where every business — regardless of size — can access exceptional talent swiftly, and
+          every professional finds a role that amplifies their potential.
         </p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-white/10 rounded-lg p-7 border border-white/15 reveal reveal-up delay-100">
-          <div class="w-11 h-11 rounded-lg bg-white/15 flex items-center justify-center mb-5">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-7 border border-white/15 card-hover reveal reveal-up delay-100">
+          <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-5">
             <svg class="w-5 h-5 text-cyan-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </div>
-          <h3 class="font-semibold text-white text-base mb-2">Bulk hiring and single roles</h3>
-          <p class="text-cyan-200/80 text-sm leading-relaxed">A whole batch for a new process, or one person for a role that has been open too long. Both are normal work for us.</p>
+          <h3 class="font-semibold text-white text-base mb-2">Empowering Businesses to Scale</h3>
+          <p class="text-cyan-200/80 text-sm leading-relaxed">Helping organizations of all sizes build scalable,
+            efficient teams — delivering workforce solutions that grow with your business ambitions.</p>
         </div>
-        <div class="bg-white/10 rounded-lg p-7 border border-white/15 reveal reveal-up delay-200">
-          <div class="w-11 h-11 rounded-lg bg-white/15 flex items-center justify-center mb-5">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-7 border border-white/15 card-hover reveal reveal-up delay-200">
+          <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-5">
             <svg class="w-5 h-5 text-cyan-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           </div>
-          <h3 class="font-semibold text-white text-base mb-2">Candidates screened first</h3>
-          <p class="text-cyan-200/80 text-sm leading-relaxed">Skills, communication and documents are checked before a candidate is shortlisted, so interviews are not wasted on people who were never a fit.</p>
+          <h3 class="font-semibold text-white text-base mb-2">Connecting Talent with Opportunity</h3>
+          <p class="text-cyan-200/80 text-sm leading-relaxed">Bridging the gap between exceptional candidates and
+            forward-thinking companies — creating placements that are mutually transformative and lasting.</p>
         </div>
-        <div class="bg-white/10 rounded-lg p-7 border border-white/15 reveal reveal-up delay-300">
-          <div class="w-11 h-11 rounded-lg bg-white/15 flex items-center justify-center mb-5">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-7 border border-white/15 card-hover reveal reveal-up delay-300">
+          <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-5">
             <svg class="w-5 h-5 text-cyan-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
-          <h3 class="font-semibold text-white text-base mb-2">Interviews coordinated for you</h3>
-          <p class="text-cyan-200/80 text-sm leading-relaxed">We line up the interviews, chase confirmations and help with offer negotiation, so your team only meets people worth meeting.
+          <h3 class="font-semibold text-white text-base mb-2">Business Support Services</h3>
+          <p class="text-cyan-200/80 text-sm leading-relaxed">Recruitment and workforce support for employers across Delhi NCR and Punjab, Monday to Saturday.
           </p>
         </div>
-        <div class="bg-white/10 rounded-lg p-7 border border-white/15 reveal reveal-up delay-100">
-          <div class="w-11 h-11 rounded-lg bg-white/15 flex items-center justify-center mb-5">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-7 border border-white/15 card-hover reveal reveal-up delay-100">
+          <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-5">
             <svg class="w-5 h-5 text-cyan-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
           </div>
-          <h3 class="font-semibold text-white text-base mb-2">Outsourcing projects</h3>
-          <p class="text-cyan-200/80 text-sm leading-relaxed">When a function is easier to hand over than to staff yourself, we can run it as an outsourced team instead of just hiring for it.
+          <h3 class="font-semibold text-white text-base mb-2">Long-Term Client Relationships</h3>
+          <p class="text-cyan-200/80 text-sm leading-relaxed">We build partnerships, not just transactions. Our
+            commitment to understanding client goals ensures we remain a reliable strategic advisor for the long haul.
           </p>
         </div>
-        <div class="bg-white/10 rounded-lg p-7 border border-white/15 reveal reveal-up delay-200">
-          <div class="w-11 h-11 rounded-lg bg-white/15 flex items-center justify-center mb-5">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-7 border border-white/15 card-hover reveal reveal-up delay-200">
+          <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-5">
             <svg class="w-5 h-5 text-cyan-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
           </div>
-          <h3 class="font-semibold text-white text-base mb-2">Based in Gurugram, hiring wider</h3>
-          <p class="text-cyan-200/80 text-sm leading-relaxed">Our office is in Sector-18, Gurugram. The candidates we place work across Delhi NCR and Punjab.</p>
+          <h3 class="font-semibold text-white text-base mb-2">Modern Recruitment Solutions</h3>
+          <p class="text-cyan-200/80 text-sm leading-relaxed">Continuously evolving our recruitment methodologies to
+            align with market dynamics — keeping our clients ahead with innovative hiring strategies and talent
+            pipelines.</p>
         </div>
-        <div class="bg-white/10 rounded-lg p-7 border border-white/15 reveal reveal-up delay-300">
-          <div class="w-11 h-11 rounded-lg bg-white/15 flex items-center justify-center mb-5">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-7 border border-white/15 card-hover reveal reveal-up delay-300">
+          <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-5">
             <svg class="w-5 h-5 text-cyan-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
             </svg>
           </div>
-          <h3 class="font-semibold text-white text-base mb-2">For candidates, too</h3>
-          <p class="text-cyan-200/80 text-sm leading-relaxed">Freshers are welcome on most of our openings. Apply online and we will call you if your profile fits a live role.</p>
+          <h3 class="font-semibold text-white text-base mb-2">National Reach, Local Expertise</h3>
+          <p class="text-cyan-200/80 text-sm leading-relaxed">Operating from Gurugram with an understanding of Indian
+            market nuances — delivering recruitment solutions that are both geographically precise and nationally
+            scalable.</p>
         </div>
       </div>
     </div>
@@ -597,85 +660,91 @@
 
   <section id="cities" class="py-24 bg-white border-t border-gray-100">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="mb-16 reveal reveal-up max-w-2xl">
-        <p class="text-sm font-semibold mb-4" style="color:#0e7490">Where the jobs are</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Openings by city</h2>
-        <p class="mt-6 text-gray-500 text-base leading-relaxed">We place candidates in Gurugram, Delhi, Noida, Faridabad, Ghaziabad and across Punjab. Pick your city to see what is open there.</p>
+      <div class="text-center mb-16 reveal reveal-up">
+        <span class="inline-block text-xs font-semibold tracking-widest uppercase text-brand-cyan mb-4">Locations We Hire For</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 section-accent">Job Opportunities in Delhi NCR, Punjab &amp; North India</h2>
+        <p class="mt-6 text-gray-500 max-w-xl mx-auto text-base">We actively recruit and place candidates in key job hubs across North India, Punjab, and Delhi NCR. Find your dream job in your city.</p>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <!-- City Card 1 -->
-        <a href="jobs-gurugram" class="group relative overflow-hidden bg-white border border-gray-200 rounded-lg p-6 block text-left reveal reveal-up delay-100">
-          <div class="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+        <a href="/jobs-gurugram" class="group relative overflow-hidden bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md card-hover block text-center reveal reveal-up delay-100">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan/5 to-brand-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="w-12 h-12 rounded-xl bg-brand-light mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
             <svg class="w-6 h-6 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
           </div>
           <h3 class="font-semibold text-gray-900 text-sm group-hover:text-brand-cyan transition-colors">Gurugram</h3>
-          <p class="text-xs text-gray-400 mt-1">BPO and IT roles</p>
+          <p class="text-xs text-gray-400 mt-1">BPO &amp; IT Hub</p>
           <span class="inline-flex items-center gap-1 text-xs text-brand-cyan font-semibold mt-4 group-hover:translate-x-1 transition-transform">
             View Jobs
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </span>
         </a>
         <!-- City Card 2 -->
-        <a href="jobs-delhi" class="group relative overflow-hidden bg-white border border-gray-200 rounded-lg p-6 block text-left reveal reveal-up delay-150">
-          <div class="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+        <a href="/jobs-delhi" class="group relative overflow-hidden bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md card-hover block text-center reveal reveal-up delay-150">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan/5 to-brand-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="w-12 h-12 rounded-xl bg-brand-light mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
             <svg class="w-6 h-6 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
           </div>
           <h3 class="font-semibold text-gray-900 text-sm group-hover:text-brand-cyan transition-colors">Delhi</h3>
-          <p class="text-xs text-gray-400 mt-1">Support and sales roles</p>
+          <p class="text-xs text-gray-400 mt-1">Capital Opportunities</p>
           <span class="inline-flex items-center gap-1 text-xs text-brand-cyan font-semibold mt-4 group-hover:translate-x-1 transition-transform">
             View Jobs
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </span>
         </a>
         <!-- City Card 3 -->
-        <a href="jobs-noida" class="group relative overflow-hidden bg-white border border-gray-200 rounded-lg p-6 block text-left reveal reveal-up delay-200">
-          <div class="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+        <a href="/jobs-noida" class="group relative overflow-hidden bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md card-hover block text-center reveal reveal-up delay-200">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan/5 to-brand-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="w-12 h-12 rounded-xl bg-brand-light mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
             <svg class="w-6 h-6 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
           </div>
           <h3 class="font-semibold text-gray-900 text-sm group-hover:text-brand-cyan transition-colors">Noida</h3>
-          <p class="text-xs text-gray-400 mt-1">IT and support roles</p>
+          <p class="text-xs text-gray-400 mt-1">IT &amp; Tech Parks</p>
           <span class="inline-flex items-center gap-1 text-xs text-brand-cyan font-semibold mt-4 group-hover:translate-x-1 transition-transform">
             View Jobs
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </span>
         </a>
         <!-- City Card 4 -->
-        <a href="jobs-faridabad" class="group relative overflow-hidden bg-white border border-gray-200 rounded-lg p-6 block text-left reveal reveal-up delay-250">
-          <div class="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+        <a href="/jobs-faridabad" class="group relative overflow-hidden bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md card-hover block text-center reveal reveal-up delay-250">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan/5 to-brand-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="w-12 h-12 rounded-xl bg-brand-light mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
             <svg class="w-6 h-6 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
           </div>
           <h3 class="font-semibold text-gray-900 text-sm group-hover:text-brand-cyan transition-colors">Faridabad</h3>
-          <p class="text-xs text-gray-400 mt-1">Operations and support roles</p>
+          <p class="text-xs text-gray-400 mt-1">Industrial Openings</p>
           <span class="inline-flex items-center gap-1 text-xs text-brand-cyan font-semibold mt-4 group-hover:translate-x-1 transition-transform">
             View Jobs
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </span>
         </a>
         <!-- City Card 5 -->
-        <a href="jobs-ghaziabad" class="group relative overflow-hidden bg-white border border-gray-200 rounded-lg p-6 block text-left reveal reveal-up delay-300">
-          <div class="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+        <a href="/jobs-ghaziabad" class="group relative overflow-hidden bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md card-hover block text-center reveal reveal-up delay-300">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan/5 to-brand-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="w-12 h-12 rounded-xl bg-brand-light mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
             <svg class="w-6 h-6 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
           </div>
           <h3 class="font-semibold text-gray-900 text-sm group-hover:text-brand-cyan transition-colors">Ghaziabad</h3>
-          <p class="text-xs text-gray-400 mt-1">Customer support roles</p>
+          <p class="text-xs text-gray-400 mt-1">Customer Support</p>
           <span class="inline-flex items-center gap-1 text-xs text-brand-cyan font-semibold mt-4 group-hover:translate-x-1 transition-transform">
             View Jobs
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </span>
         </a>
         <!-- City Card 6 -->
-        <a href="jobs-punjab" class="group relative overflow-hidden bg-white border border-gray-200 rounded-lg p-6 block text-left reveal reveal-up delay-350">
-          <div class="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+        <a href="/jobs-punjab" class="group relative overflow-hidden bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md card-hover block text-center reveal reveal-up delay-350">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan/5 to-brand-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="w-12 h-12 rounded-xl bg-brand-light mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
             <svg class="w-6 h-6 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
@@ -691,129 +760,96 @@
     </div>
   </section>
 
-
-  <!-- Sectors index -->
-  <section class="py-20 bg-white border-t border-gray-100" aria-labelledby="sectors-heading">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <p class="eyebrow mb-3">Sectors</p>
-      <h2 id="sectors-heading" class="text-3xl sm:text-4xl mb-10">Who we recruit for</h2>
-      <div class="max-w-4xl">
-          <div class="sector-row"><span class="sector-num">01</span><div><h3 class="font-semibold text-lg mb-1">BPO & customer support</h3><p class="text-gray-600">Voice, chat and back-office support teams, domestic and international processes.</p></div></div>
-          <div class="sector-row"><span class="sector-num">02</span><div><h3 class="font-semibold text-lg mb-1">IT & technical support</h3><p class="text-gray-600">Technical support and IT roles for employers in Delhi NCR.</p></div></div>
-          <div class="sector-row"><span class="sector-num">03</span><div><h3 class="font-semibold text-lg mb-1">Hospitality & aviation</h3><p class="text-gray-600">Front-of-house and service roles where communication matters.</p></div></div>
-          <div class="sector-row"><span class="sector-num">04</span><div><h3 class="font-semibold text-lg mb-1">Banking & finance</h3><p class="text-gray-600">Customer-facing and operations roles in financial services.</p></div></div>
-          <div class="sector-row"><span class="sector-num">05</span><div><h3 class="font-semibold text-lg mb-1">Healthcare</h3><p class="text-gray-600">Support and operations hiring for healthcare employers.</p></div></div>
-          <div class="sector-row"><span class="sector-num">06</span><div><h3 class="font-semibold text-lg mb-1">Sales & operations</h3><p class="text-gray-600">Telecalling, inside sales and operations roles across NCR and Punjab.</p></div></div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============================================================
      WHY CHOOSE US SECTION
   ============================================================ -->
   <section id="why-us" class="py-24 bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="mb-16 reveal reveal-up max-w-2xl">
-        <p class="text-sm font-semibold mb-4" style="color:#0e7490">Why us</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Reasons employers and candidates stick with us</h2>
+      <div class="text-center mb-16 reveal reveal-up">
+        <span class="inline-block text-xs font-semibold tracking-widest uppercase text-brand-cyan mb-4">Our
+          Advantage</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 section-accent">Why Choose BPOXCEL?</h2>
+        <p class="mt-6 text-gray-500 max-w-xl mx-auto text-base">We bring a unique combination of experience,
+          technology, and dedicated partnership to every engagement.</p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="group bg-white rounded-lg p-6 border border-gray-200 reveal reveal-up delay-100">
+        <div class="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm card-hover reveal reveal-up delay-100">
           <div
-            class="w-11 h-11 rounded-lg bg-brand-light flex items-center justify-center mb-4">
-            <svg class="w-5 h-5 text-brand-blue" fill="none"
+            class="w-11 h-11 rounded-xl bg-brand-light flex items-center justify-center mb-4 group-hover:bg-gradient-to-br group-hover:from-brand-cyan group-hover:to-brand-blue transition-all duration-300">
+            <svg class="w-5 h-5 text-brand-cyan group-hover:text-white transition-colors duration-300" fill="none"
               stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
             </svg>
           </div>
-          <h3 class="font-semibold text-gray-900 text-sm mb-2">Six years doing this</h3>
-          <p class="text-xs text-gray-500 leading-relaxed">Recruiting since 2019 across BPO, IT, hospitality, aviation, banking, finance and healthcare.</p>
+          <h3 class="font-semibold text-gray-900 text-sm mb-2">6 Years of Industry Experience</h3>
+          <p class="text-xs text-gray-500 leading-relaxed">Proven track record in recruitment and workforce solutions
+            across multiple sectors in India.</p>
         </div>
-        <div class="group bg-white rounded-lg p-6 border border-gray-200 reveal reveal-up delay-200">
+        <div class="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm card-hover reveal reveal-up delay-200">
           <div
-            class="w-11 h-11 rounded-lg bg-brand-light flex items-center justify-center mb-4">
-            <svg class="w-5 h-5 text-brand-blue" fill="none"
+            class="w-11 h-11 rounded-xl bg-brand-light flex items-center justify-center mb-4 group-hover:bg-gradient-to-br group-hover:from-brand-cyan group-hover:to-brand-blue transition-all duration-300">
+            <svg class="w-5 h-5 text-brand-cyan group-hover:text-white transition-colors duration-300" fill="none"
               stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <h3 class="font-semibold text-gray-900 text-sm mb-2">Shortlists in 24&ndash;48 hours</h3>
-          <p class="text-xs text-gray-500 leading-relaxed">For standard requirements, that is the turnaround we work to. Bulk batches take a little longer to line up.</p>
+          <h3 class="font-semibold text-gray-900 text-sm mb-2">Fast Recruitment Process</h3>
+          <p class="text-xs text-gray-500 leading-relaxed">Agile hiring pipelines that minimize time-to-fill, keeping
+            your business operations uninterrupted.</p>
         </div>
-        <div class="group bg-white rounded-lg p-6 border border-gray-200 reveal reveal-up delay-300">
+        <div class="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm card-hover reveal reveal-up delay-300">
           <div
-            class="w-11 h-11 rounded-lg bg-brand-light flex items-center justify-center mb-4">
-            <svg class="w-5 h-5 text-brand-blue" fill="none"
+            class="w-11 h-11 rounded-xl bg-brand-light flex items-center justify-center mb-4 group-hover:bg-gradient-to-br group-hover:from-brand-cyan group-hover:to-brand-blue transition-all duration-300">
+            <svg class="w-5 h-5 text-brand-cyan group-hover:text-white transition-colors duration-300" fill="none"
               stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
             </svg>
           </div>
-          <h3 class="font-semibold text-gray-900 text-sm mb-2">One hire or a whole batch</h3>
-          <p class="text-xs text-gray-500 leading-relaxed">A single specialist or a full team for a new process &mdash; the process is the same, only the numbers change.</p>
+          <h3 class="font-semibold text-gray-900 text-sm mb-2">Scalable Workforce Solutions</h3>
+          <p class="text-xs text-gray-500 leading-relaxed">Whether you need 5 or 500 professionals, our infrastructure
+            scales effortlessly with your demand.</p>
         </div>
-        <div class="group bg-white rounded-lg p-6 border border-gray-200 reveal reveal-up delay-400">
+        <div class="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm card-hover reveal reveal-up delay-400">
           <div
-            class="w-11 h-11 rounded-lg bg-brand-light flex items-center justify-center mb-4">
-            <svg class="w-5 h-5 text-brand-blue" fill="none"
+            class="w-11 h-11 rounded-xl bg-brand-light flex items-center justify-center mb-4 group-hover:bg-gradient-to-br group-hover:from-brand-cyan group-hover:to-brand-blue transition-all duration-300">
+            <svg class="w-5 h-5 text-brand-cyan group-hover:text-white transition-colors duration-300" fill="none"
               stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
           </div>
-          <h3 class="font-semibold text-gray-900 text-sm mb-2">Screened before you meet them</h3>
-          <p class="text-xs text-gray-500 leading-relaxed">Skills and communication checks and document verification happen before shortlisting, not after you have spent time interviewing.</p>
+          <h3 class="font-semibold text-gray-900 text-sm mb-2">Structured Candidate Screening</h3>
+          <p class="text-xs text-gray-500 leading-relaxed">Advanced smart hiring solutions accelerate screening,
+            improve candidate matching, and reduce manual effort.</p>
         </div>
       </div>
     </div>
   </section>
 
 
-
-
-  <!-- Trust block + FAQ -->
-  <section class="py-20 bg-white border-t border-gray-100" aria-labelledby="trust-heading">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-14 items-start">
-        <div>
-          <p class="eyebrow mb-3">Before you apply</p>
-          <h2 id="trust-heading" class="text-3xl sm:text-4xl mb-5">A real office, real numbers, no candidate fee</h2>
-          <p class="no-fee-note mb-6">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.6-2A9.6 9.6 0 0112 21a9.6 9.6 0 01-8.6-11A12.6 12.6 0 0112 3a12.6 12.6 0 018.6 7z"/></svg>
-            <span>Candidates never pay us a fee. If anyone asks for money in our name, call us.</span>
-          </p>
-          <ul class="text-base">
-            <li class="border-t border-gray-100 py-4"><span class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Office</span>3rd Floor, near Passport Office, Sector-18, Gurugram, Haryana 122001</li>
-            <li class="border-t border-gray-100 py-4"><span class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Hours</span>Monday to Saturday, 10am&ndash;7pm</li>
-            <li class="border-t border-gray-100 py-4"><span class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Job seekers</span><a class="underline font-semibold" href="tel:+918588931044">+91 85889 31044</a> &middot; <a class="underline" href="https://wa.me/918588931044" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            <li class="border-t border-b border-gray-100 py-4"><span class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Employers</span><a class="underline font-semibold" href="tel:+918800906081">+91 88009 06081</a> &middot; <a class="underline" href="https://wa.me/918800906081" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-          </ul>
-          <h3 class="font-semibold text-lg mt-10 mb-3">What happens after you apply</h3>
-          <ol class="list-decimal pl-5 space-y-2 text-gray-600">
-            <li>Apply online for a live role, or send a general application.</li>
-            <li>If your profile fits a live role, we call you to discuss it.</li>
-            <li>We screen for skills and communication and check documents before shortlisting.</li>
-            <li>You interview with the employer; we coordinate and stay involved until joining.</li>
-          </ol>
-        </div>
-        <div>
-          <p class="eyebrow mb-3">Questions</p>
-          <h2 class="text-3xl sm:text-4xl mb-8">Asked often, answered plainly</h2>
-          <details class="faq-item"><summary>Do candidates pay BPOXCEL a fee?</summary><p>No. Candidates never pay us a fee &mdash; not for registration, interviews or placement. If anyone asks for money in our name, do not pay; call us on +91 85889 31044.</p></details>
-          <details class="faq-item"><summary>Where are the jobs based?</summary><p>Most roles are in Gurugram and across Delhi NCR, with hiring also in Punjab. Each listing states its location and salary before you apply.</p></details>
-          <details class="faq-item"><summary>I am a fresher. Can I apply?</summary><p>Yes &mdash; freshers are welcome on most of our openings. Check the experience line on each listing.</p></details>
-          <details class="faq-item"><summary>We are hiring. How do we start?</summary><p>Call or WhatsApp our employer line, +91 88009 06081, with the role, salary band, shift timings and how many people you need. For standard requirements we work to a 24&ndash;48 hour shortlist turnaround; bulk batches take a little longer.</p></details>
-          <details class="faq-item"><summary>Where is your office?</summary><p>3rd Floor, near Passport Office, Sector-18, Gurugram, Haryana 122001. We are open Monday to Saturday, 10am&ndash;7pm.</p></details>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ============================================================
      FOOTER
   ============================================================ -->
+  <section id="faq" class="py-24 bg-white border-t border-gray-100">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12 reveal reveal-up">
+        <span class="inline-block text-xs font-semibold tracking-widest uppercase text-brand-cyan mb-4">Common Questions</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 section-accent">Frequently Asked Questions</h2>
+      </div>
+      <div class="space-y-4">
+        <details class="group bg-gray-50/70 border border-gray-200/80 rounded-2xl p-6 open:bg-white open:shadow-md transition-all duration-200"><summary class="cursor-pointer list-none text-base font-bold text-gray-900">Do candidates pay BPOXCEL a fee?</summary><p class="mt-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4">No. Candidates never pay us a fee &mdash; not for registration, interviews or placement. If anyone asks for money in our name, do not pay; call us on +91 85889 31044.</p></details>
+        <details class="group bg-gray-50/70 border border-gray-200/80 rounded-2xl p-6 open:bg-white open:shadow-md transition-all duration-200"><summary class="cursor-pointer list-none text-base font-bold text-gray-900">Where are the jobs based?</summary><p class="mt-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4">Most roles are in Gurugram and across Delhi NCR, with hiring also in Punjab. Each listing states its location and salary before you apply.</p></details>
+        <details class="group bg-gray-50/70 border border-gray-200/80 rounded-2xl p-6 open:bg-white open:shadow-md transition-all duration-200"><summary class="cursor-pointer list-none text-base font-bold text-gray-900">I am a fresher. Can I apply?</summary><p class="mt-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4">Yes &mdash; freshers are welcome on most of our openings. Check the experience line on each listing.</p></details>
+        <details class="group bg-gray-50/70 border border-gray-200/80 rounded-2xl p-6 open:bg-white open:shadow-md transition-all duration-200"><summary class="cursor-pointer list-none text-base font-bold text-gray-900">We are hiring. How do we start?</summary><p class="mt-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4">Call or WhatsApp our employer line, +91 88009 06081, with the role, salary band, shift timings and how many people you need. For standard requirements we work to a 24&ndash;48 hour shortlist turnaround; bulk batches take a little longer.</p></details>
+        <details class="group bg-gray-50/70 border border-gray-200/80 rounded-2xl p-6 open:bg-white open:shadow-md transition-all duration-200"><summary class="cursor-pointer list-none text-base font-bold text-gray-900">Where is your office?</summary><p class="mt-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4">3rd Floor, near Passport Office, Sector-18, Gurugram, Haryana 122001. We are open Monday to Saturday, 10am&ndash;7pm.</p></details>
+      </div>
+    </div>
+  </section>
+
   <footer class="bg-gray-900 text-gray-400 pt-16 pb-8">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
@@ -955,10 +991,10 @@
   <!-- ============================================================
      JAVASCRIPT
   ============================================================ -->
-  <script src="js/common.min.js?v=20261224c" defer></script>
-  <script src="js/main.min.js?v=20261224c" defer></script>
-  <script src="js/popup.min.js?v=20261224c" defer></script>
+  <script src="js/common.min.js?v=20261224d" defer></script>
+  <script src="js/main.min.js?v=20261224d" defer></script>
+  <script src="js/popup.min.js?v=20261224d" defer></script>
 
-  <script src="js/form-validation.js?v=20261224c" defer></script>
+  <script src="js/form-validation.js?v=20261224d" defer></script>
 </body>
 </html>

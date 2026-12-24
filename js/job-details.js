@@ -647,6 +647,10 @@
 
     var sideSalary = document.getElementById('side-salary');
     if (sideSalary) sideSalary.textContent = salary;
+    var stickyRole = document.getElementById('mobile-sticky-role');
+    if (stickyRole) stickyRole.textContent = role;
+    var stickySalary = document.getElementById('mobile-sticky-salary');
+    if (stickySalary) stickySalary.textContent = salary;
 
     var sideExp = document.getElementById('side-experience');
     if (sideExp) sideExp.textContent = allowWrap(exp);
