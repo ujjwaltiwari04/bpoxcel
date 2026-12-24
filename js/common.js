@@ -6,19 +6,37 @@ if (navbar) {
   });
 }
 
-// Hamburger menu toggle for mobile navigation
+// Hamburger menu toggle for mobile/tablet navigation (<1024px)
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('nav-menu');
 if (hamburger && navMenu) {
+  const closeMenu = () => {
+    navMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  };
   hamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
-    hamburger.classList.toggle('open');
+    const open = navMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
   });
   navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('open');
-      hamburger.classList.remove('open');
-    });
+    link.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('click', (e) => {
+    if (navMenu.classList.contains('open') &&
+        !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+      closeMenu();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+      closeMenu();
+      hamburger.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) closeMenu();
   });
 
   // Mobile navigation "More" dropdown toggle
@@ -28,14 +46,44 @@ if (hamburger && navMenu) {
       const dropdown = btn.nextElementSibling;
       const arrow = btn.querySelector('.mobile-more-arrow');
       if (dropdown) {
-        dropdown.classList.toggle('hidden');
+        const nowHidden = dropdown.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!nowHidden));
         if (arrow) {
-          arrow.classList.toggle('rotate-180');
+          arrow.classList.toggle('rotate-180', !nowHidden);
         }
       }
     }
   });
 }
+
+// Desktop "More" dropdown: click + keyboard, not hover-only
+document.querySelectorAll('.nav-more').forEach(wrap => {
+  const btn = wrap.querySelector('.nav-more-btn');
+  if (!btn) return;
+  const close = () => {
+    wrap.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  };
+  btn.addEventListener('click', () => {
+    const open = wrap.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  wrap.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', close);
+  });
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) close();
+  });
+  wrap.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      close();
+      btn.focus();
+    }
+  });
+  wrap.addEventListener('focusout', (e) => {
+    if (!wrap.contains(e.relatedTarget)) close();
+  });
+});
 
 // Floating Back to Top Button
 const backToTopBtn = document.getElementById('back-to-top');
@@ -53,29 +101,38 @@ document.addEventListener('DOMContentLoaded', () => {
   // Current year in footers (static 2026 fallback in HTML)
   document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date().getFullYear(); });
 
-  // Intersection Observer for scroll-reveal animations
+  // Intersection Observer for scroll-reveal animations, with a
+  // fallback so content can never stay invisible.
   const revealElements = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target);
-      }
+  const revealAll = () => {
+    revealElements.forEach(el => el.classList.add('active'));
+  };
+  if (!('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
     });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -40px 0px'
-  });
-  
-  window.revealObserver = observer;
-  revealElements.forEach(el => observer.observe(el));
+    window.revealObserver = observer;
+    revealElements.forEach(el => observer.observe(el));
+    // Safety net: anything still hidden after 2.5s is shown anyway.
+    window.setTimeout(revealAll, 2500);
+  }
 
   // Email Decryption for obfuscated email addresses
   document.querySelectorAll('[data-user][data-domain]').forEach(el => {
     const user = el.getAttribute('data-user');
     const domain = el.getAttribute('data-domain');
     const email = `${user}@${domain}`;
-    
+
     if (el.tagName === 'A') {
       const subject = el.getAttribute('data-subject');
       const body = el.getAttribute('data-body');
@@ -88,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       el.setAttribute('href', mailto);
     }
-    
+
     if (!el.textContent.trim()) {
       el.textContent = email;
     }

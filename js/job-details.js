@@ -18,8 +18,16 @@
   var CSV_URL        = 'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(SHEET_NAME);
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGqFduHDu50rSn2i-_qbZYt1_Q8cR4FDo2imab0C9gH-Y4sK78LZ-qLCjTnm8GGrw3/exec';
 
-  var PHONE_REGEX = /^[\+]?[\d\s\-\(\)]{7,15}$/;
-  var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function isValidPhone(value) {
+    if (window.BpxValidate && window.BpxValidate.isValidPhone) {
+      return window.BpxValidate.isValidPhone(value);
+    }
+    var digits = String(value || '').replace(/\D/g, '');
+    if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+    if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+    return /^[6-9]\d{9}$/.test(digits);
+  }
 
   var SUBMISSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days (1 week)
   var COOKIE_NAME = 'bpoxcel_lead_submitted';
@@ -207,7 +215,10 @@
   function formatJobDescription(text) {
     if (!text) return '<p class="text-gray-500">Please submit your application below for complete job details and screening.</p>';
 
-    var cleaned = String(text).trim();
+    var cleaned = String(text).trim()
+      .replace(/\*+([^*\n]+)\*+/g, '$1')
+      .replace(/_{3,}/g, '')
+      .replace(/(^|\n)\s*\*+\s*/g, '$1');
     // Separate inline concatenated section titles and key-value bullets
     cleaned = cleaned.replace(/(3D Modeling & Virtual Design)(?=[A-Z])/gi, '$1\n');
     cleaned = cleaned.replace(/\.([A-Z][A-Za-z0-9\s&\/\(\)\-]{3,35}:\s)/g, '.\n$1');
@@ -644,12 +655,6 @@
       descContainer.innerHTML = formatJobDescription(desc);
     }
 
-    // Mobile Sticky Bar
-    var mobileRole = document.getElementById('mobile-sticky-role');
-    if (mobileRole) mobileRole.textContent = role;
-    var mobileSalary = document.getElementById('mobile-sticky-salary');
-    if (mobileSalary) mobileSalary.textContent = salary;
-
     // Share URL update
     var currentShareUrl = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(jobNo);
     var waShareBtn = document.getElementById('share-whatsapp-btn');
@@ -702,7 +707,7 @@
             '</span>' +
           '</div>' +
           '<h4 class="text-base font-bold text-gray-900 mb-3 break-words" style="overflow-wrap: anywhere; word-break: break-word;">' +
-            '<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">' + escapeHTML(allowWrap(r)) + '</a>' +
+            '<a href="' + url + '" class="hover:text-brand-cyan transition-colors">' + escapeHTML(allowWrap(r)) + '</a>' +
           '</h4>' +
           '<div class="grid grid-cols-2 gap-2.5 mb-5 text-xs text-gray-500">' +
             '<div class="flex items-start gap-1.5 min-w-0">' +
@@ -723,7 +728,7 @@
             '</div>' +
           '</div>' +
           '<div class="mt-auto">' +
-            '<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="apply-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-all">' +
+            '<a href="' + url + '" class="apply-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-all">' +
               'View Details &amp; Apply' +
               '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>' +
             '</a>' +
@@ -849,10 +854,12 @@
       overlay.classList.add('bpx-active');
     });
 
-    setTimeout(function () {
-      var nameEl = document.getElementById('bpx-modal-name');
-      if (nameEl) nameEl.focus();
-    }, 300);
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setTimeout(function () {
+        var nameEl = document.getElementById('bpx-modal-name');
+        if (nameEl) nameEl.focus();
+      }, 300);
+    }
   }
 
   function closeApplyModal() {
@@ -912,9 +919,11 @@
     var modalSubmitBtn = document.getElementById('bpx-modal-submit-btn');
 
     if (agreeCheckbox && modalSubmitBtn) {
-      modalSubmitBtn.disabled = !agreeCheckbox.checked;
+      // form-validation.js owns the disabled state (all fields valid);
+      // consent-only gating only as a fallback if it failed to load.
+      modalSubmitBtn.disabled = true;
       agreeCheckbox.addEventListener('change', function () {
-        modalSubmitBtn.disabled = !this.checked;
+        if (!window.BpxValidate) modalSubmitBtn.disabled = !this.checked;
         if (this.checked && agreeErr) {
           agreeErr.classList.remove('bpx-show');
         }
@@ -947,7 +956,7 @@
           valid = false;
         }
 
-        if (!phoneEl.value.trim() || !PHONE_REGEX.test(phoneEl.value.trim())) {
+        if (!isValidPhone(phoneEl.value)) {
           showFieldError(phoneEl, 'bpx-modal-phone-err');
           valid = false;
         }

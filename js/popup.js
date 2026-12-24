@@ -67,14 +67,25 @@
   if (path !== '/' && path !== '/index.html' && !path.endsWith('/index.html')) return;
 
   // Skip if popup was already dismissed this session or lead/application already submitted within 7 days
-  if (sessionStorage.getItem('bpoxcelPopupClosed')) return;
+  try {
+    if (sessionStorage.getItem('bpoxcelPopupClosed')) return;
+  } catch (e) {}
   if (hasAlreadySubmitted()) return;
 
   // ── Constants ──
   var POPUP_DELAY = 3000; // 3 seconds
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGqFduHDu50rSn2i-_qbZYt1_Q8cR4FDo2imab0C9gH-Y4sK78LZ-qLCjTnm8GGrw3/exec';
-  var PHONE_REGEX = /^[\+]?[\d\s\-\(\)]{7,15}$/;
-  var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // Strict Indian-mobile check, shared with form-validation.js when present.
+  function isValidPhone(value) {
+    if (window.BpxValidate && window.BpxValidate.isValidPhone) {
+      return window.BpxValidate.isValidPhone(value);
+    }
+    var digits = String(value || '').replace(/\D/g, '');
+    if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+    if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+    return /^[6-9]\d{9}$/.test(digits);
+  }
 
   // ── Build DOM ──
   function createPopup() {
@@ -114,14 +125,14 @@
             '<!-- Phone -->' +
             '<div class="bpx-field">' +
               '<label class="bpx-label" for="bpx-phone">Phone Number <span class="bpx-required">*</span></label>' +
-              '<input type="tel" class="bpx-input" id="bpx-phone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />' +
+              '<input type="tel" inputmode="tel" class="bpx-input" id="bpx-phone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />' +
               '<span class="bpx-error-msg" id="bpx-phone-err">Please enter a valid phone number.</span>' +
             '</div>' +
 
             '<!-- Email -->' +
             '<div class="bpx-field">' +
               '<label class="bpx-label" for="bpx-email">Email Address <span style="color:#94a3b8;font-weight:400;">(Optional)</span></label>' +
-              '<input type="email" class="bpx-input" id="bpx-email" name="email" placeholder="you@example.com" autocomplete="email" />' +
+              '<input type="email" inputmode="email" class="bpx-input" id="bpx-email" name="email" placeholder="you@example.com" autocomplete="email" />' +
               '<span class="bpx-error-msg" id="bpx-email-err">Please enter a valid email address.</span>' +
             '</div>' +
 
@@ -147,7 +158,7 @@
             '<!-- Alignment Agreement Checkbox -->' +
             '<div class="bpx-checkbox-field">' +
               '<input type="checkbox" id="bpx-lead-agree" class="bpx-checkbox-input" required />' +
-              '<label for="bpx-lead-agree" class="bpx-checkbox-label">By applying you agree to receive assistance for further alignments. See our <a href="/privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
+              '<label for="bpx-lead-agree" class="bpx-checkbox-label">I agree that BPOXCEL can contact me about suitable opportunities. See our <a href="/privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
             '</div>' +
             '<span class="bpx-error-msg" id="bpx-lead-agree-err">Please agree to proceed.</span>' +
 
@@ -180,9 +191,10 @@
   }
 
   // ── Lifecycle helpers ──
-  var overlay, popup, closeBtn, firstFocusable, lastFocusable;
+  var overlay, popup, closeBtn, firstFocusable, lastFocusable, previouslyFocused;
 
   function open() {
+    previouslyFocused = document.activeElement;
     overlay = createPopup();
     popup = document.getElementById('bpx-popup');
     closeBtn = document.getElementById('bpx-close-btn');
@@ -203,18 +215,25 @@
     // Set up form
     setupForm();
 
-    // Focus management — focus first input after animation
-    setTimeout(function () {
-      var nameInput = document.getElementById('bpx-name');
-      if (nameInput) nameInput.focus();
-    }, 450);
+    // Focus management — focus first input after animation, but only
+    // on devices with a fine pointer so mobile keyboards don't pop
+    // over the popup uninvited.
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setTimeout(function () {
+        var nameInput = document.getElementById('bpx-name');
+        if (nameInput) nameInput.focus();
+      }, 450);
+    } else if (closeBtn) {
+      closeBtn.focus();
+    }
   }
 
   function close() {
     if (!overlay) return;
 
-    // Persist dismissal in sessionStorage
-    sessionStorage.setItem('bpoxcelPopupClosed', 'true');
+    // Persist dismissal for this session: returning to the homepage
+    // in the same session does not re-open the popup.
+    try { sessionStorage.setItem('bpoxcelPopupClosed', 'true'); } catch (e) {}
 
     overlay.classList.remove('bpx-active');
     document.body.classList.remove('bpx-no-scroll');
@@ -230,6 +249,12 @@
 
     // Unbind events
     document.removeEventListener('keydown', handleKeyDown);
+
+    // Restore focus to wherever it was before the popup opened
+    if (previouslyFocused && document.contains(previouslyFocused) &&
+        typeof previouslyFocused.focus === 'function') {
+      previouslyFocused.focus();
+    }
   }
 
   function handleOverlayClick(e) {
@@ -280,9 +305,12 @@
     if (!form) return;
 
     if (agreeCb && submitBtn) {
-      submitBtn.disabled = !agreeCb.checked;
+      // Submit stays disabled until every field is valid;
+      // form-validation.js owns the disabled state. Only fall back
+      // to consent-only gating if that script failed to load.
+      submitBtn.disabled = true;
       agreeCb.addEventListener('change', function () {
-        submitBtn.disabled = !this.checked;
+        if (!window.BpxValidate) submitBtn.disabled = !this.checked;
         if (this.checked && agreeErr) {
           agreeErr.classList.remove('bpx-show');
         }
@@ -327,7 +355,7 @@
 
       // Phone
       var phoneEl = document.getElementById('bpx-phone');
-      if (!phoneEl.value.trim() || !PHONE_REGEX.test(phoneEl.value.trim())) {
+      if (!isValidPhone(phoneEl.value)) {
         showFieldError(phoneEl, 'bpx-phone-err');
         valid = false;
       }
