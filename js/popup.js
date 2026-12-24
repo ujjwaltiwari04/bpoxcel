@@ -158,7 +158,7 @@
             '<!-- Alignment Agreement Checkbox -->' +
             '<div class="bpx-checkbox-field">' +
               '<input type="checkbox" id="bpx-lead-agree" class="bpx-checkbox-input" required />' +
-              '<label for="bpx-lead-agree" class="bpx-checkbox-label">I agree that BPOXCEL can contact me about suitable opportunities. See our <a href="/privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
+              '<label for="bpx-lead-agree" class="bpx-checkbox-label">I agree that BPOXCEL can contact me about suitable opportunities. See our <a href="/privacy-policy" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
             '</div>' +
             '<span class="bpx-error-msg" id="bpx-lead-agree-err">Please agree to proceed.</span>' +
 
@@ -180,7 +180,7 @@
               'Our recruitment team will contact you shortly.<br>' +
               'We look forward to helping you.' +
             '</p>' +
-            '<a href="jobs.html" class="bpx-jobs-btn" id="bpx-jobs-btn">Apply for Jobs</a>' +
+            '<a href="/jobs" class="bpx-jobs-btn" id="bpx-jobs-btn">Apply for Jobs</a>' +
           '</div>' +
         '</div>' +
 

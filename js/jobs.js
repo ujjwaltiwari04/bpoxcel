@@ -503,7 +503,7 @@ function applyFilters() {
         // Default empty page fallback
         noJobs.innerHTML = `
           <p class="text-gray-400 text-sm">No openings at the moment. Check back soon for future openings.</p>
-          <a href="contact.html"
+          <a href="/contact"
              class="mt-4 inline-block px-6 py-3 rounded-xl text-sm font-semibold text-white bg-brand-blue">
             Contact Recruitment Team
           </a>
@@ -672,7 +672,7 @@ function createJobCard(job, index = 0) {
   // Always use unique JobNo as primary query parameter, fallback to role
   const targetParam = (jobNo && jobNo !== 'N/A') ? jobNo : role;
   const encodedParam = encodeURIComponent(targetParam);
-  const jobDetailsUrl = `job-details.html?id=${encodedParam}`;
+  const jobDetailsUrl = `/job-details?id=${encodedParam}`;
   const delayClass = `delay-${((index % 2) + 1) * 100}`;
 
   // Escape variables for XSS protection
@@ -741,158 +741,38 @@ function createJobCard(job, index = 0) {
 }
 
 /**
- * Google Jobs SEO Schema Generator
- * Dynamically adds JSON-LD JobPosting schema for Google indexing.
+ * ItemList schema for listing pages (jobs + city pages).
+ * JobPosting schema belongs on each job's own detail page only
+ * (see injectJobSchema in job-details.js); listing pages link to them.
  */
 function generateJobSchema(activeJobs) {
   const existingSchema = document.getElementById('dynamic-job-schema');
   if (existingSchema) existingSchema.remove();
+  if (!activeJobs || activeJobs.length === 0) return;
 
-  function parseSalary(salaryStr) {
-    if (!salaryStr || salaryStr.toLowerCase().includes('best') || salaryStr.toLowerCase().includes('competitive')) {
-      return null;
-    }
-    const numbers = salaryStr.replace(/,/g, '').match(/\d+/g);
-    if (!numbers || numbers.length === 0) return null;
-    
-    const minVal = parseFloat(numbers[0]);
-    const maxVal = numbers.length > 1 ? parseFloat(numbers[1]) : minVal;
-    
-    let unit = 'MONTH';
-    let minSalary = minVal;
-    let maxSalary = maxVal;
-    
-    const salLower = salaryStr.toLowerCase();
-    if (salLower.includes('lpa') || salLower.includes('lacs') || salLower.includes('lakh') || minVal < 100) {
-      unit = 'YEAR';
-      if (minVal < 100) {
-        minSalary = minVal * 100000;
-        maxSalary = maxVal * 100000;
-      }
-    }
-    
-    return {
-      "@type": "MonetaryAmount",
-      "currency": "INR",
-      "value": {
-        "@type": "QuantitativeValue",
-        "minValue": minSalary,
-        "maxValue": maxSalary,
-        "unitText": unit
-      }
-    };
-  }
-
-  const schemas = activeJobs.map(job => {
-    const parsedDate = safeParseDate(getValue(job, 'Date Added'));
-    const datePostedISO = parsedDate.getTime() > 0 ? parsedDate.toISOString() : new Date().toISOString();
-
-    const validThroughDate = new Date(parsedDate.getTime() > 0 ? parsedDate.getTime() : Date.now());
-    validThroughDate.setDate(validThroughDate.getDate() + 60);
-    const validThroughISO = validThroughDate.toISOString();
-
-    const loc = getValue(job, 'Location', 'Gurugram').trim();
-    let region = 'Haryana';
-    const locLower = loc.toLowerCase();
-    if (locLower.includes('delhi')) {
-      region = 'Delhi';
-    } else if (locLower.includes('noida')) {
-      region = 'Uttar Pradesh';
-    } else if (locLower.includes('ghaziabad')) {
-      region = 'Uttar Pradesh';
-    } else if (locLower.includes('faridabad')) {
-      region = 'Haryana';
-    } else if (locLower.includes('amritsar') || locLower.includes('mohali') || locLower.includes('jalandhar') || locLower.includes('punjab')) {
-      region = 'Punjab';
-    } else if (locLower.includes('chandigarh')) {
-      region = 'Chandigarh';
-    }
-
-    const desc = getValue(job, 'Description', 'BPOXCEL Job Opportunity').trim();
-    let empType = 'FULL_TIME';
-    const descLower = desc.toLowerCase();
-    if (descLower.includes('part-time') || descLower.includes('part time')) {
-      empType = 'PART_TIME';
-    } else if (descLower.includes('intern') || descLower.includes('internship')) {
-      empType = 'INTERN';
-    } else if (descLower.includes('contract')) {
-      empType = 'CONTRACTOR';
-    }
-
-    const salaryObj = parseSalary(getValue(job, 'Salary'));
-    const expText = getValue(job, 'Experience', '').trim();
-    let monthsOfExperience = 0;
-    const expMatch = expText.match(/(\d+)\s*(?:-|to)?/);
-    if (expMatch) {
-      monthsOfExperience = parseInt(expMatch[1], 10) * 12;
-    }
-
-    const isRemote = locLower.includes('remote') || locLower.includes('work from home') || locLower.includes('wfh');
-
-    const jobSchema = {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": getValue(job, 'Role', 'BPO Job'),
-      "description": desc,
-      "identifier": {
-        "@type": "PropertyValue",
-        "name": "BPOXCEL",
-        "value": getValue(job, 'JobNo', 'N/A')
-      },
-      "datePosted": datePostedISO,
-      "validThrough": validThroughISO,
-      "employmentType": empType,
-      "directApply": true,
-      "hiringOrganization": {
-        "@type": "Organization",
-        "name": "BPOXCEL",
-        "sameAs": "https://bpoxcel.com",
-        "logo": "https://bpoxcel.com/images/logo.webp"
-      },
-      "industry": getValue(job, 'Industry', 'BPO / Call Centre'),
-      "experienceRequirements": {
-        "@type": "OccupationalExperienceRequirements",
-        "monthsOfExperience": monthsOfExperience
-      },
-      "applicantLocationRequirements": {
-        "@type": "Country",
-        "name": "IN"
-      }
-    };
-
-    if (isRemote) {
-      jobSchema["jobLocationType"] = "TELECOMMUTE";
-    } else {
-      jobSchema["jobLocation"] = {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": loc,
-          "addressRegion": region,
-          "addressCountry": "IN"
-        }
-      };
-    }
-
-    if (salaryObj) {
-      jobSchema["baseSalary"] = salaryObj;
-    }
-
-    return jobSchema;
-  });
-
-  const graphSchema = {
+  const itemList = {
     "@context": "https://schema.org",
-    "@graph": schemas.map(schema => {
-      delete schema["@context"];
-      return schema;
+    "@type": "ItemList",
+    "name": document.title,
+    "url": window.location.origin + window.location.pathname,
+    "numberOfItems": activeJobs.length,
+    "itemListElement": activeJobs.map((job, i) => {
+      const jobNo = (getValue(job, 'JobNo') || getValue(job, 'Job No') || getValue(job, 'Job ID') || '').trim();
+      const role = getValue(job, 'Role', 'Job Opening').trim();
+      const param = (jobNo && jobNo.toLowerCase() !== 'n/a') ? jobNo : role;
+      return {
+        "@type": "ListItem",
+        "position": i + 1,
+        "name": role,
+        "url": window.location.origin + '/job-details?id=' + encodeURIComponent(param)
+      };
     })
   };
 
   const script = document.createElement('script');
   script.id = 'dynamic-job-schema';
   script.type = 'application/ld+json';
-  script.text = JSON.stringify(graphSchema).replace(/</g, '\\u003c');
+  script.text = JSON.stringify(itemList).replace(/</g, '\\u003c');
   document.head.appendChild(script);
 }
 

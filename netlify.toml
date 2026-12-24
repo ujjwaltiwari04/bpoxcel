@@ -133,3 +133,680 @@
   from = "/cookies-policy"
   to = "/cookies-policy.html"
   status = 200
+
+# ── SEO: canonical clean URLs — 301 .html -> clean (query strings preserved,
+# so /job-details.html?id=BP129 -> /job-details?id=BP129) ──
+[[redirects]]
+  from = "/jobs.html"
+  to = "/jobs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job-details.html"
+  to = "/job-details"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apply.html"
+  to = "/apply"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services.html"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/employers.html"
+  to = "/employers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/success-stories.html"
+  to = "/success-stories"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/jobs-delhi.html"
+  to = "/jobs-delhi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/jobs-noida.html"
+  to = "/jobs-noida"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/jobs-gurugram.html"
+  to = "/jobs-gurugram"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/jobs-faridabad.html"
+  to = "/jobs-faridabad"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/jobs-ghaziabad.html"
+  to = "/jobs-ghaziabad"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/jobs-punjab.html"
+  to = "/jobs-punjab"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/privacy-policy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms-of-service.html"
+  to = "/terms-of-service"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cookies-policy.html"
+  to = "/cookies-policy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/bpo-jobs-delhi-ncr-2025"
+  to = "/blog/bpo-jobs-delhi-ncr-2025.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/bpo-jobs-delhi-ncr-2025.html"
+  to = "/blog/bpo-jobs-delhi-ncr-2025"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/bpo-salary-guide-gurugram"
+  to = "/blog/bpo-salary-guide-gurugram.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/bpo-salary-guide-gurugram.html"
+  to = "/blog/bpo-salary-guide-gurugram"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/fresher-jobs-delhi-ncr"
+  to = "/blog/fresher-jobs-delhi-ncr.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/fresher-jobs-delhi-ncr.html"
+  to = "/blog/fresher-jobs-delhi-ncr"
+  status = 301
+  force = true
+
+# Duplicate apply page: canonical survivor is /apply
+[[redirects]]
+  from = "/apply/index.html"
+  to = "/apply"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apply/"
+  to = "/apply"
+  status = 301
+  force = true
+
+# Legacy job stub pages -> live job detail (per-job canonical/schema there)
+[[redirects]]
+  from = "/job/bp101.html"
+  to = "/job-details?id=BP101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp101"
+  to = "/job-details?id=BP101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp102.html"
+  to = "/job-details?id=BP102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp102"
+  to = "/job-details?id=BP102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp103.html"
+  to = "/job-details?id=BP103"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp103"
+  to = "/job-details?id=BP103"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp104.html"
+  to = "/job-details?id=BP104"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp104"
+  to = "/job-details?id=BP104"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp105.html"
+  to = "/job-details?id=BP105"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp105"
+  to = "/job-details?id=BP105"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp106.html"
+  to = "/job-details?id=BP106"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp106"
+  to = "/job-details?id=BP106"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp107.html"
+  to = "/job-details?id=BP107"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp107"
+  to = "/job-details?id=BP107"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp108.html"
+  to = "/job-details?id=BP108"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp108"
+  to = "/job-details?id=BP108"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp109.html"
+  to = "/job-details?id=BP109"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp109"
+  to = "/job-details?id=BP109"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp110.html"
+  to = "/job-details?id=BP110"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp110"
+  to = "/job-details?id=BP110"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp111.html"
+  to = "/job-details?id=BP111"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp111"
+  to = "/job-details?id=BP111"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp112.html"
+  to = "/job-details?id=BP112"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp112"
+  to = "/job-details?id=BP112"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp113.html"
+  to = "/job-details?id=BP113"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp113"
+  to = "/job-details?id=BP113"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp114.html"
+  to = "/job-details?id=BP114"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp114"
+  to = "/job-details?id=BP114"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp115.html"
+  to = "/job-details?id=BP115"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp115"
+  to = "/job-details?id=BP115"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp116.html"
+  to = "/job-details?id=BP116"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp116"
+  to = "/job-details?id=BP116"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp117.html"
+  to = "/job-details?id=BP117"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp117"
+  to = "/job-details?id=BP117"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp118.html"
+  to = "/job-details?id=BP118"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp118"
+  to = "/job-details?id=BP118"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp119.html"
+  to = "/job-details?id=BP119"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp119"
+  to = "/job-details?id=BP119"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp120.html"
+  to = "/job-details?id=BP120"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp120"
+  to = "/job-details?id=BP120"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp121.html"
+  to = "/job-details?id=BP121"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp121"
+  to = "/job-details?id=BP121"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp122.html"
+  to = "/job-details?id=BP122"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp122"
+  to = "/job-details?id=BP122"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp123.html"
+  to = "/job-details?id=BP123"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp123"
+  to = "/job-details?id=BP123"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp124.html"
+  to = "/job-details?id=BP124"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp124"
+  to = "/job-details?id=BP124"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp125.html"
+  to = "/job-details?id=BP125"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bp125"
+  to = "/job-details?id=BP125"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bu101.html"
+  to = "/job-details?id=BU101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bu101"
+  to = "/job-details?id=BU101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bu102.html"
+  to = "/job-details?id=BU102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bu102"
+  to = "/job-details?id=BU102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bu103.html"
+  to = "/job-details?id=BU103"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bu103"
+  to = "/job-details?id=BU103"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bu104.html"
+  to = "/job-details?id=BU104"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/bu104"
+  to = "/job-details?id=BU104"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/en101.html"
+  to = "/job-details?id=EN101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/en101"
+  to = "/job-details?id=EN101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/en102.html"
+  to = "/job-details?id=EN102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/en102"
+  to = "/job-details?id=EN102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in101.html"
+  to = "/job-details?id=IN101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in101"
+  to = "/job-details?id=IN101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in102.html"
+  to = "/job-details?id=IN102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in102"
+  to = "/job-details?id=IN102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in103.html"
+  to = "/job-details?id=IN103"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in103"
+  to = "/job-details?id=IN103"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in104.html"
+  to = "/job-details?id=IN104"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in104"
+  to = "/job-details?id=IN104"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in105.html"
+  to = "/job-details?id=IN105"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/in105"
+  to = "/job-details?id=IN105"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/it101.html"
+  to = "/job-details?id=IT101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/it101"
+  to = "/job-details?id=IT101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/pr101.html"
+  to = "/job-details?id=PR101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/pr101"
+  to = "/job-details?id=PR101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/pr102.html"
+  to = "/job-details?id=PR102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/pr102"
+  to = "/job-details?id=PR102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/sa101.html"
+  to = "/job-details?id=SA101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/sa101"
+  to = "/job-details?id=SA101"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/sa102.html"
+  to = "/job-details?id=SA102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/sa102"
+  to = "/job-details?id=SA102"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/sa103.html"
+  to = "/job-details?id=SA103"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/job/sa103"
+  to = "/job-details?id=SA103"
+  status = 301
+  force = true
+
+# ── Cache headers (CSS/JS are versioned with ?v=, safe to cache hard) ──
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
