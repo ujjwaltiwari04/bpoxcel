@@ -1120,7 +1120,7 @@ if (document.readyState === 'loading') {
             '<!-- Agreement Checkbox -->' +
             '<div class="bpx-checkbox-field">' +
               '<input type="checkbox" id="bpx-job-agree" class="bpx-checkbox-input" required />' +
-              '<label for="bpx-job-agree" class="bpx-checkbox-label">By applying you agree to recieve assistance for further alignments.</label>' +
+              '<label for="bpx-job-agree" class="bpx-checkbox-label">By applying you agree to receive assistance for further alignments. See our <a href="/privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
             '</div>' +
             '<span class="bpx-error-msg" id="bpx-job-agree-err">Please agree to proceed.</span>' +
 
