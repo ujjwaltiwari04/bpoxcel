@@ -171,14 +171,22 @@ if (form) {
 document.addEventListener('DOMContentLoaded', () => {
   function animateCounter(el) {
     const target = parseInt(el.dataset.target, 10);
-    const duration = 1200;
+    if (isNaN(target)) return;
+    const duration = 700;
     const start = performance.now();
     const suffix = el.dataset.suffix || '';
+    // Start near the final value so the stat never reads as a
+    // misleading 0 / 1+ while animating; static HTML already
+    // carries the correct number for no-JS visitors.
+    const from = Math.floor(target * 0.85);
+    const format = (n) => n.toLocaleString('en-IN') + suffix;
+    el.textContent = format(from);
     const update = (now) => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-      el.textContent = Math.floor(eased * target) + suffix;
+      el.textContent = format(Math.round(from + eased * (target - from)));
       if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = format(target);
     };
     requestAnimationFrame(update);
   }
@@ -200,8 +208,16 @@ document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGqFduHDu50rSn2i-_qbZYt1_Q8cR4FDo2imab0C9gH-Y4sK78LZ-qLCjTnm8GGrw3/exec';
-  var PHONE_REGEX = /^[\+]?[\d\s\-\(\)]{7,15}$/;
-  var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function isValidPhone(value) {
+    if (window.BpxValidate && window.BpxValidate.isValidPhone) {
+      return window.BpxValidate.isValidPhone(value);
+    }
+    var digits = String(value || '').replace(/\D/g, '');
+    if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+    if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+    return /^[6-9]\d{9}$/.test(digits);
+  }
 
   var SUBMISSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days (1 week)
   var COOKIE_NAME = 'bpoxcel_lead_submitted';
@@ -387,14 +403,14 @@ document.addEventListener('DOMContentLoaded', () => {
             '<!-- Phone -->' +
             '<div class="bpx-field">' +
               '<label class="bpx-label" for="bpx-job-phone">Phone Number <span class="bpx-required">*</span></label>' +
-              '<input type="tel" class="bpx-input" id="bpx-job-phone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />' +
+              '<input type="tel" inputmode="tel" class="bpx-input" id="bpx-job-phone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />' +
               '<span class="bpx-error-msg" id="bpx-job-phone-err">Please enter a valid phone number.</span>' +
             '</div>' +
 
             '<!-- Email -->' +
             '<div class="bpx-field">' +
               '<label class="bpx-label" for="bpx-job-email">Email Address <span style="color:#94a3b8;font-weight:400;">(Optional)</span></label>' +
-              '<input type="email" class="bpx-input" id="bpx-job-email" name="email" placeholder="you@example.com" autocomplete="email" />' +
+              '<input type="email" inputmode="email" class="bpx-input" id="bpx-job-email" name="email" placeholder="you@example.com" autocomplete="email" />' +
               '<span class="bpx-error-msg" id="bpx-job-email-err">Please enter a valid email address.</span>' +
             '</div>' +
 
@@ -410,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '<!-- Agreement Checkbox -->' +
             '<div class="bpx-checkbox-field">' +
               '<input type="checkbox" id="bpx-job-agree" class="bpx-checkbox-input" required />' +
-              '<label for="bpx-job-agree" class="bpx-checkbox-label">By applying you agree to receive assistance for further alignments. See our <a href="/privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
+              '<label for="bpx-job-agree" class="bpx-checkbox-label">I agree that BPOXCEL can contact me about this role and share my details with the relevant employer. See our <a href="/privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
             '</div>' +
             '<span class="bpx-error-msg" id="bpx-job-agree-err">Please agree to proceed.</span>' +
 
@@ -467,9 +483,11 @@ document.addEventListener('DOMContentLoaded', () => {
     var agreeErr = document.getElementById('bpx-job-agree-err');
 
     if (agreeCb && submitBtn) {
-      submitBtn.disabled = !agreeCb.checked;
+      // form-validation.js owns the disabled state (all fields valid);
+      // consent-only gating only as a fallback if it failed to load.
+      submitBtn.disabled = true;
       agreeCb.addEventListener('change', function () {
-        submitBtn.disabled = !this.checked;
+        if (!window.BpxValidate) submitBtn.disabled = !this.checked;
         if (this.checked && agreeErr) {
           agreeErr.classList.remove('bpx-show');
         }
@@ -510,7 +528,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Validate Phone
       var phoneEl = document.getElementById('bpx-job-phone');
-      if (!phoneEl.value.trim() || !PHONE_REGEX.test(phoneEl.value.trim())) {
+      if (!isValidPhone(phoneEl.value)) {
         showFieldError(phoneEl, 'bpx-job-phone-err');
         valid = false;
       }
@@ -616,11 +634,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 400);
     }
 
-    // Focus first input
-    setTimeout(function () {
-      var nameEl = document.getElementById('bpx-job-name');
-      if (nameEl) nameEl.focus();
-    }, 450);
+    // Focus first input on fine-pointer devices only, so the mobile
+    // keyboard does not pop over the modal uninvited.
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setTimeout(function () {
+        var nameEl = document.getElementById('bpx-job-name');
+        if (nameEl) nameEl.focus();
+      }, 450);
+    }
   }
 })();
 

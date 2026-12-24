@@ -187,6 +187,7 @@
     function updateStarsDisplay(ratingVal) {
       starButtons.forEach(function (btn) {
         var starNum = parseInt(btn.getAttribute('data-star'));
+        btn.setAttribute('aria-pressed', String(starNum === selectedRating));
         var starIcon = btn.querySelector('.star-icon');
         if (starNum <= ratingVal) {
           starIcon.classList.remove('text-gray-300');

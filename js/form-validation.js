@@ -36,19 +36,26 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { isValidEmail: isValidEmail, isValidPhone: isValidPhone };
   }
+  if (typeof window !== 'undefined') {
+    window.BpxValidate = { isValidEmail: isValidEmail, isValidPhone: isValidPhone };
+  }
   if (typeof document === 'undefined') return;
 
   function isHidden(field) {
     return !!(field.closest && field.closest('.hidden'));
   }
 
-  function fieldsOf(form) {
+  // includeHidden: bind listeners to fields inside a closed modal too,
+  // so live validation works the moment the modal opens. Validation
+  // itself still only considers currently visible fields.
+  function fieldsOf(form, includeHidden) {
     return Array.prototype.slice.call(
       form.querySelectorAll('input, select, textarea')
     ).filter(function (field) {
       var type = (field.getAttribute('type') || '').toLowerCase();
       return type !== 'hidden' && type !== 'submit' && type !== 'button' &&
-        type !== 'reset' && !field.disabled && !isHidden(field);
+        type !== 'reset' && !field.disabled &&
+        (includeHidden || !isHidden(field));
     });
   }
 
@@ -85,7 +92,7 @@
       return 'Please enter a valid email address.';
     }
     if (value && type === 'tel' && !isValidPhone(value)) {
-      return 'Please enter a valid phone number.';
+      return 'Please enter a valid 10-digit Indian mobile number.';
     }
     var minLength = parseInt(field.getAttribute('minlength') || '', 10);
     if (value && minLength && value.length < minLength) {
@@ -103,6 +110,10 @@
   }
 
   function errorElement(field, create) {
+    // Reuse the form's own error element (modal/popup pattern:
+    // #field-id-err) instead of adding a second, duplicate message.
+    var own = field.id && document.getElementById(field.id + '-err');
+    if (own) return own;
     var id = (field.id || field.name || 'field') + '-live-err';
     var el = document.getElementById(id);
     if (!el && create) {
@@ -128,8 +139,15 @@
     var message = fieldError(field);
     var el = errorElement(field, !!message && showError);
     if (el) {
-      el.textContent = showError ? message : '';
-      el.style.display = showError && message ? 'block' : 'none';
+      var visible = !!(showError && message);
+      // Only overwrite text we generated or generic placeholders;
+      // field-specific copy already in the markup is kept.
+      if (el.classList.contains('bpx-live-error') || visible) {
+        if (message) el.textContent = message;
+      }
+      el.classList.toggle('bpx-show', visible);
+      el.classList.toggle('hidden', !visible);
+      el.style.display = visible ? 'block' : 'none';
     }
     if (showError && message) {
       field.setAttribute('aria-invalid', 'true');
@@ -166,7 +184,7 @@
   function attach(form) {
     if (!form || form.dataset.bpxLiveValidation === 'true') return;
     form.dataset.bpxLiveValidation = 'true';
-    fieldsOf(form).forEach(function (field) {
+    fieldsOf(form, true).forEach(function (field) {
       ['input', 'change'].forEach(function (eventName) {
         field.addEventListener(eventName, function () {
           field.dataset.bpxTouched = 'true';
@@ -181,7 +199,7 @@
     });
     form.addEventListener('reset', function () {
       window.setTimeout(function () {
-        fieldsOf(form).forEach(function (field) {
+        fieldsOf(form, true).forEach(function (field) {
           delete field.dataset.bpxTouched;
         });
         validateForm(form, false);

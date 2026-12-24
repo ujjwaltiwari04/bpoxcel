@@ -17,9 +17,22 @@ function allowWrap(str) {
 }
 
 // Format job description safely by escaping HTML and converting newlines to <br>
+function cleanSheetText(text) {
+  // Sheet cells carry WhatsApp-style markup (*bold*), underscore
+  // divider lines and stray asterisks; strip the artefacts at
+  // render time without changing the words.
+  return String(text || '')
+    .replace(/\*+([^*\n]+)\*+/g, '$1')
+    .replace(/_{3,}/g, '')
+    .replace(/(^|\n)\s*\*+\s*/g, '$1')
+    .replace(/\s*\*+\s*(?=\n|$)/g, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function formatDesc(desc) {
   if (!desc) return '';
-  const cleaned = String(desc).replace(/\?(\d)/g, '₹$1');
+  const cleaned = cleanSheetText(desc).replace(/\?(\d)/g, '₹$1');
   return escapeHTML(allowWrap(cleaned)).replace(/\n/g, '<br>');
 }
 
@@ -35,6 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentFilter = normalized;
         const filterButtons = document.querySelectorAll('.filter-btn');
         filterButtons.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === normalized));
           if (btn.getAttribute('data-filter') === normalized) {
             btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-blue text-white shadow-sm hover:shadow-md transition-all cursor-pointer';
           } else {
@@ -83,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       currentSearchQuery = '';
       clearBtn.classList.add('hidden');
+      if (searchInput) searchInput.focus();
       applyFilters();
     });
   }
@@ -96,10 +111,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const interactive = e.target.closest('a, button, input, textarea, select');
     if (interactive) return;
 
-    // Otherwise, find the card's job details link and open in a new window/tab
+    // Otherwise navigate to the job details in the same tab, so
+    // mobile users do not accumulate tabs or lose filter context.
     const link = card.querySelector('a[href*="job-details"]');
     if (link && link.href) {
-      window.open(link.href, '_blank', 'noopener,noreferrer');
+      window.location.href = link.href;
     }
   });
 
@@ -122,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Reset filter buttons active classes to 'all'
       const filterButtons = document.querySelectorAll('.filter-btn');
       filterButtons.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === 'all'));
         if (btn.getAttribute('data-filter') === 'all') {
           btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-blue text-white shadow-sm hover:shadow-md transition-all cursor-pointer';
         } else {
@@ -343,6 +360,7 @@ function applyJobFilter(filterType) {
   // Update button classes to highlight active filter
   const filterButtons = document.querySelectorAll('.filter-btn');
   filterButtons.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === filterType));
     if (btn.getAttribute('data-filter') === filterType) {
       btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-blue text-white shadow-sm hover:shadow-md transition-all cursor-pointer';
     } else {
@@ -468,7 +486,7 @@ function applyFilters() {
   // Update counter dynamically
   const counter = document.getElementById('job-count');
   if (counter) {
-    counter.textContent = filtered.length === 0 ? '0' : `${filtered.length}+`;
+    counter.textContent = String(filtered.length);
   }
 
   if (filtered.length === 0) {
@@ -680,7 +698,7 @@ function createJobCard(job, index = 0) {
           </span>
         </div>
         <h3 class="text-lg font-bold text-gray-900 mb-3 break-words" style="overflow-wrap: anywhere; word-break: break-word;">
-          <a href="${jobDetailsUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">
+          <a href="${jobDetailsUrl}" class="hover:text-brand-cyan transition-colors">
             ${wrappedRole}
           </a>
         </h3>
@@ -702,21 +720,14 @@ function createJobCard(job, index = 0) {
             <span class="break-words leading-snug min-w-0" style="overflow-wrap: anywhere; word-break: break-word;">${escapedCategory}</span>
           </div>
         </div>
-        ${desc.length > 150 ? `
-          <p class="text-sm text-gray-500 leading-relaxed mb-1 line-clamp-3 job-desc-text break-words" style="overflow-wrap: anywhere; word-break: break-word;">
-            ${formatDesc(desc)}
-          </p>
-          <a href="${jobDetailsUrl}" target="_blank" rel="noopener noreferrer" class="view-details-link text-xs font-semibold text-brand-cyan hover:text-brand-blue mb-5 inline-block focus:outline-none transition-colors">
-            View Details &amp; Apply &rarr;
-          </a>
-        ` : `
-          <p class="text-sm text-gray-500 leading-relaxed mb-6 break-words" style="overflow-wrap: anywhere; word-break: break-word;">
-            ${formatDesc(desc)}
-          </p>
-        `}
+        <p class="text-sm text-gray-500 leading-relaxed mb-1 ${desc.length > 150 ? 'line-clamp-3 ' : ''}job-desc-text break-words" style="overflow-wrap: anywhere; word-break: break-word;">
+          ${formatDesc(desc)}
+        </p>
+        <a href="${jobDetailsUrl}" class="view-details-link text-xs font-semibold text-brand-cyan hover:text-brand-blue mb-5 inline-flex items-center min-h-11 transition-colors">
+          View Details &amp; Apply &rarr;
+        </a>
         <div class="mt-auto">
           <a href="${jobDetailsUrl}"
-             target="_blank" rel="noopener noreferrer"
              class="apply-btn w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white text-sm font-semibold shadow-sm hover:opacity-95 transition-all">
             Apply Now
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -897,8 +908,16 @@ if (document.readyState === 'loading') {
   'use strict';
 
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGqFduHDu50rSn2i-_qbZYt1_Q8cR4FDo2imab0C9gH-Y4sK78LZ-qLCjTnm8GGrw3/exec';
-  var PHONE_REGEX = /^[\+]?[\d\s\-\(\)]{7,15}$/;
-  var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function isValidPhone(value) {
+    if (window.BpxValidate && window.BpxValidate.isValidPhone) {
+      return window.BpxValidate.isValidPhone(value);
+    }
+    var digits = String(value || '').replace(/\D/g, '');
+    if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+    if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+    return /^[6-9]\d{9}$/.test(digits);
+  }
 
   var SUBMISSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days (1 week)
   var COOKIE_NAME = 'bpoxcel_lead_submitted';
@@ -1097,14 +1116,14 @@ if (document.readyState === 'loading') {
             '<!-- Phone -->' +
             '<div class="bpx-field">' +
               '<label class="bpx-label" for="bpx-job-phone">Phone Number <span class="bpx-required">*</span></label>' +
-              '<input type="tel" class="bpx-input" id="bpx-job-phone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />' +
+              '<input type="tel" inputmode="tel" class="bpx-input" id="bpx-job-phone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />' +
               '<span class="bpx-error-msg" id="bpx-job-phone-err">Please enter a valid phone number.</span>' +
             '</div>' +
 
             '<!-- Email -->' +
             '<div class="bpx-field">' +
               '<label class="bpx-label" for="bpx-job-email">Email Address <span style="color:#94a3b8;font-weight:400;">(Optional)</span></label>' +
-              '<input type="email" class="bpx-input" id="bpx-job-email" name="email" placeholder="you@example.com" autocomplete="email" />' +
+              '<input type="email" inputmode="email" class="bpx-input" id="bpx-job-email" name="email" placeholder="you@example.com" autocomplete="email" />' +
               '<span class="bpx-error-msg" id="bpx-job-email-err">Please enter a valid email address.</span>' +
             '</div>' +
 
@@ -1120,7 +1139,7 @@ if (document.readyState === 'loading') {
             '<!-- Agreement Checkbox -->' +
             '<div class="bpx-checkbox-field">' +
               '<input type="checkbox" id="bpx-job-agree" class="bpx-checkbox-input" required />' +
-              '<label for="bpx-job-agree" class="bpx-checkbox-label">By applying you agree to receive assistance for further alignments. See our <a href="/privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
+              '<label for="bpx-job-agree" class="bpx-checkbox-label">I agree that BPOXCEL can contact me about this role and share my details with the relevant employer. See our <a href="/privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
             '</div>' +
             '<span class="bpx-error-msg" id="bpx-job-agree-err">Please agree to proceed.</span>' +
 
@@ -1184,9 +1203,11 @@ if (document.readyState === 'loading') {
     var agreeErr = document.getElementById('bpx-job-agree-err');
 
     if (agreeCb && submitBtn) {
-      submitBtn.disabled = !agreeCb.checked;
+      // form-validation.js owns the disabled state (all fields valid);
+      // consent-only gating only as a fallback if it failed to load.
+      submitBtn.disabled = true;
       agreeCb.addEventListener('change', function () {
-        submitBtn.disabled = !this.checked;
+        if (!window.BpxValidate) submitBtn.disabled = !this.checked;
         if (this.checked && agreeErr) {
           agreeErr.classList.remove('bpx-show');
         }
@@ -1227,7 +1248,7 @@ if (document.readyState === 'loading') {
 
       // Validate Phone
       var phoneEl = document.getElementById('bpx-job-phone');
-      if (!phoneEl.value.trim() || !PHONE_REGEX.test(phoneEl.value.trim())) {
+      if (!isValidPhone(phoneEl.value)) {
         showFieldError(phoneEl, 'bpx-job-phone-err');
         valid = false;
       }
@@ -1333,10 +1354,13 @@ if (document.readyState === 'loading') {
       }, 400);
     }
 
-    // Focus first input
-    setTimeout(function () {
-      var nameEl = document.getElementById('bpx-job-name');
-      if (nameEl) nameEl.focus();
-    }, 450);
+    // Focus first input on fine-pointer devices only, so the mobile
+    // keyboard does not pop over the modal uninvited.
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setTimeout(function () {
+        var nameEl = document.getElementById('bpx-job-name');
+        if (nameEl) nameEl.focus();
+      }, 450);
+    }
   }
 })();
