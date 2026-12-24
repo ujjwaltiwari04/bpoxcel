@@ -567,14 +567,22 @@
     var status     = getValue(job, 'Status', 'Open').trim().toLowerCase();
     var desc       = getValue(job, 'Description', '');
 
-    // Dynamic Title & Meta Tags
-    document.title = role + ' | BPOXCEL Careers';
+    // Dynamic Title & Meta Tags (per-job canonical so each job indexes separately)
+    var jobUrl = 'https://bpoxcel.com/job-details?id=' + encodeURIComponent(jobNo !== 'N/A' ? jobNo : role);
+    var cityForTitle = loc.split(',')[0].trim();
+    document.title = role + ' Jobs in ' + cityForTitle + ' | BPOXCEL';
     var metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute('content', role + ' opening in ' + loc + '. Salary: ' + salary + '. Experience: ' + exp + '. Direct apply with BPOXCEL.');
+      metaDesc.setAttribute('content', role + ' opening in ' + loc + '. Salary: ' + salary + '. Experience: ' + exp + '. Apply online — candidates never pay BPOXCEL a fee.');
     }
     var ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', role + ' | BPOXCEL Careers');
+    if (ogTitle) ogTitle.setAttribute('content', document.title);
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', jobUrl);
+    var ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', jobUrl);
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && metaDesc) ogDesc.setAttribute('content', metaDesc.getAttribute('content'));
 
     // Breadcrumb
     var breadcrumbRole = document.getElementById('breadcrumb-role');
@@ -692,7 +700,7 @@
 
       var targetParam = (jNo && jNo !== 'N/A') ? jNo : r;
       var encTarget = encodeURIComponent(targetParam);
-      var url = 'job-details.html?id=' + encTarget;
+      var url = '/job-details?id=' + encTarget;
 
       return '<article class="job-card bg-white rounded-2xl border border-gray-100 shadow-sm card-hover overflow-hidden flex flex-col h-full" data-job-id="' + escapeHTML(jNo) + '">' +
         '<div class="h-1 w-full bg-brand-blue"></div>' +
@@ -752,7 +760,7 @@
 
       var targetParam = (jNo && jNo !== 'N/A') ? jNo : r;
       var encTarget = encodeURIComponent(targetParam);
-      var url = 'job-details.html?id=' + encTarget;
+      var url = '/job-details?id=' + encTarget;
 
       return '<a href="' + url + '" class="p-4 rounded-xl border border-gray-200 bg-white hover:border-brand-cyan shadow-sm transition block text-left overflow-hidden">' +
         '<div class="text-xs font-bold text-brand-cyan">Job No: ' + escapeHTML(jNo) + '</div>' +
@@ -765,55 +773,159 @@
   }
 
   // ── Inject Schema ──
+  // JobPosting for Google for Jobs. Honest fields only: datePosted and
+  // validThrough come from the sheet or are omitted (never faked as today/+60d).
+  function parseSalaryRange(raw) {
+    if (!raw) return null;
+    var str = String(raw).toLowerCase().replace(/,/g, '');
+    if (/best|competitive|negotiable|not disclosed/.test(str)) return null;
+    var nums = [];
+    var re = /(\d+(?:\.\d+)?)\s*(k|lpa|lakh|lac)?/g, m;
+    while ((m = re.exec(str)) !== null) {
+      var v = parseFloat(m[1]);
+      if (m[2] === 'k') v *= 1000;
+      else if (m[2]) v = v * 100000 / 12; // LPA -> monthly
+      else if (v > 0 && v < 100 && /lpa|lakh|lac/.test(str)) v = v * 100000 / 12;
+      if (v >= 1000) nums.push(Math.round(v));
+    }
+    if (!nums.length) return null;
+    var min = Math.min.apply(null, nums), max = Math.max.apply(null, nums);
+    return {
+      "@type": "MonetaryAmount",
+      "currency": "INR",
+      "value": { "@type": "QuantitativeValue", "minValue": min, "maxValue": max, "unitText": "MONTH" }
+    };
+  }
+
+  var CITY_REGIONS = [
+    ['gurugram', 'Gurugram', 'Haryana'], ['gurgaon', 'Gurugram', 'Haryana'],
+    ['faridabad', 'Faridabad', 'Haryana'], ['delhi', 'Delhi', 'Delhi'],
+    ['noida', 'Noida', 'Uttar Pradesh'], ['ghaziabad', 'Ghaziabad', 'Uttar Pradesh'],
+    ['mohali', 'Mohali', 'Punjab'], ['amritsar', 'Amritsar', 'Punjab'],
+    ['jalandhar', 'Jalandhar', 'Punjab'], ['ludhiana', 'Ludhiana', 'Punjab'],
+    ['chandigarh', 'Chandigarh', 'Chandigarh'], ['punjab', 'Punjab', 'Punjab']
+  ];
+  function parseLocality(detailed, city) {
+    var hay = ((city || '') + ' ' + (detailed || '')).toLowerCase();
+    for (var i = 0; i < CITY_REGIONS.length; i++) {
+      if (hay.indexOf(CITY_REGIONS[i][0]) !== -1) {
+        return { locality: CITY_REGIONS[i][1], region: CITY_REGIONS[i][2] };
+      }
+    }
+    var first = String(detailed || city || 'Gurugram').split(',')[0].trim();
+    return { locality: first || 'Gurugram', region: 'Haryana' };
+  }
+
+  function descriptionHTML(text, role, loc) {
+    var cleaned = String(text || '').trim()
+      .replace(/\*+([^*\n]+)\*+/g, '$1')
+      .replace(/_{3,}/g, '')
+      .replace(/(^|\n)\s*\*+\s*/g, '$1');
+    if (!cleaned) cleaned = role + ' opening in ' + loc + ' through BPOXCEL. Apply online for full details.';
+    var lines = cleaned.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var htmlOut = '', inList = false;
+    lines.forEach(function (line) {
+      var bullet = line.match(/^(?:[-•·]|\d+[.)])\s+(.*)$/);
+      if (bullet) {
+        if (!inList) { htmlOut += '<ul>'; inList = true; }
+        htmlOut += '<li>' + escapeHTML(bullet[1]) + '</li>';
+      } else {
+        if (inList) { htmlOut += '</ul>'; inList = false; }
+        htmlOut += '<p>' + escapeHTML(line) + '</p>';
+      }
+    });
+    if (inList) htmlOut += '</ul>';
+    return htmlOut;
+  }
+
   function injectJobSchema(job) {
     var existing = document.getElementById('job-details-schema');
     if (existing) existing.remove();
+    var existingCrumb = document.getElementById('job-breadcrumb-schema');
+    if (existingCrumb) existingCrumb.remove();
 
-    var role = getValue(job, 'Role', 'Job Opening');
-    var jNo  = getValue(job, 'JobNo', 'N/A');
-    var loc  = getValue(job, 'Location', 'Gurugram');
-    var desc = getValue(job, 'Description', role);
-    var date = safeParseDate(getValue(job, 'Date Added'));
-    var datePostedISO = date.getTime() > 0 ? date.toISOString() : new Date().toISOString();
+    var role = getValue(job, 'Role', 'Job Opening').trim();
+    var jNo = (getValue(job, 'JobNo') || getValue(job, 'Job No') || getValue(job, 'Job ID') || 'N/A').trim();
+    var detailedLoc = getValue(job, 'Location', '').trim();
+    var cityLoc = getValue(job, 'Location_duplicate', '').trim();
+    var loc = detailedLoc || cityLoc || 'Gurugram';
+    var place = parseLocality(detailedLoc, cityLoc);
+    var jobUrl = 'https://bpoxcel.com/job-details?id=' + encodeURIComponent(jNo !== 'N/A' ? jNo : role);
 
-    var validThroughDate = new Date(date.getTime() > 0 ? date.getTime() : Date.now());
-    validThroughDate.setDate(validThroughDate.getDate() + 60);
+    var typeRaw = (getValue(job, 'Employment Type') || getValue(job, 'Job Type') || '').toLowerCase();
+    var empType = 'FULL_TIME';
+    if (/part/.test(typeRaw)) empType = 'PART_TIME';
+    else if (/intern/.test(typeRaw)) empType = 'INTERN';
+    else if (/contract/.test(typeRaw)) empType = 'CONTRACTOR';
+    else if (/temp/.test(typeRaw)) empType = 'TEMPORARY';
+    else if (/freelance/.test(typeRaw)) empType = 'CONTRACTOR';
 
     var schema = {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
       "title": role,
-      "description": desc,
-      "identifier": {
-        "@type": "PropertyValue",
-        "name": "BPOXCEL",
-        "value": jNo
-      },
-      "datePosted": datePostedISO,
-      "validThrough": validThroughDate.toISOString(),
-      "employmentType": "FULL_TIME",
+      "description": descriptionHTML(getValue(job, 'Description', ''), role, loc),
+      "url": jobUrl,
+      "identifier": { "@type": "PropertyValue", "name": "BPOXCEL", "value": jNo },
+      "employmentType": empType,
       "directApply": true,
       "hiringOrganization": {
         "@type": "Organization",
         "name": "BPOXCEL",
-        "sameAs": "https://bpoxcel.com",
+        "sameAs": [
+          "https://bpoxcel.com/",
+          "https://www.linkedin.com/company/bpoxcel/",
+          "https://www.instagram.com/bpoxcel/",
+          "https://www.youtube.com/@bpoxcel"
+        ],
         "logo": "https://bpoxcel.com/images/logo.webp"
       },
-      "jobLocation": {
+      "applicantLocationRequirements": { "@type": "Country", "name": "IN" }
+    };
+
+    var posted = safeParseDate(getValue(job, 'Date Added') || getValue(job, 'Date Posted') || getValue(job, 'Posted Date'));
+    if (posted.getTime() > 0) schema.datePosted = posted.toISOString().slice(0, 10);
+    var closing = safeParseDate(getValue(job, 'Closing Date') || getValue(job, 'Valid Through') ||
+      getValue(job, 'Application Deadline') || getValue(job, 'Last Date'));
+    if (closing.getTime() > 0) schema.validThrough = closing.toISOString();
+
+    var salary = parseSalaryRange(getValue(job, 'Salary', ''));
+    if (salary) schema.baseSalary = salary;
+
+    if (/remote|work from home|wfh/i.test(loc)) {
+      schema.jobLocationType = 'TELECOMMUTE';
+    } else {
+      schema.jobLocation = {
         "@type": "Place",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": loc,
+          "addressLocality": place.locality,
+          "addressRegion": place.region,
           "addressCountry": "IN"
         }
-      }
-    };
+      };
+    }
 
     var script = document.createElement('script');
     script.id = 'job-details-schema';
     script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
+    script.text = JSON.stringify(schema).replace(/</g, '\\u003c');
     document.head.appendChild(script);
+
+    var crumb = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bpoxcel.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Jobs", "item": "https://bpoxcel.com/jobs" },
+        { "@type": "ListItem", "position": 3, "name": role, "item": jobUrl }
+      ]
+    };
+    var crumbScript = document.createElement('script');
+    crumbScript.id = 'job-breadcrumb-schema';
+    crumbScript.type = 'application/ld+json';
+    crumbScript.text = JSON.stringify(crumb).replace(/</g, '\\u003c');
+    document.head.appendChild(crumbScript);
   }
 
   // ── Application Pop-up Modal ──

@@ -426,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '<!-- Agreement Checkbox -->' +
             '<div class="bpx-checkbox-field">' +
               '<input type="checkbox" id="bpx-job-agree" class="bpx-checkbox-input" required />' +
-              '<label for="bpx-job-agree" class="bpx-checkbox-label">I agree that BPOXCEL can contact me about this role and share my details with the relevant employer. See our <a href="/privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
+              '<label for="bpx-job-agree" class="bpx-checkbox-label">I agree that BPOXCEL can contact me about this role and share my details with the relevant employer. See our <a href="/privacy-policy" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>' +
             '</div>' +
             '<span class="bpx-error-msg" id="bpx-job-agree-err">Please agree to proceed.</span>' +
 
