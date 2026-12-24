@@ -50,6 +50,9 @@ if (backToTopBtn) {
 
 // Intersection Observer and Email Decryption on DOM Content Loaded
 document.addEventListener('DOMContentLoaded', () => {
+  // Current year in footers (static 2026 fallback in HTML)
+  document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date().getFullYear(); });
+
   // Intersection Observer for scroll-reveal animations
   const revealElements = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {

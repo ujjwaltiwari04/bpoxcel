@@ -690,7 +690,7 @@
       var url = 'job-details.html?id=' + encTarget;
 
       return '<article class="job-card bg-white rounded-2xl border border-gray-100 shadow-sm card-hover overflow-hidden flex flex-col h-full" data-job-id="' + escapeHTML(jNo) + '">' +
-        '<div class="h-1 w-full bg-gradient-to-r from-brand-cyan to-brand-blue"></div>' +
+        '<div class="h-1 w-full bg-brand-blue"></div>' +
         '<div class="p-6 flex flex-col h-full">' +
           '<div class="flex items-center justify-between mb-4">' +
             '<span class="job-number text-xs font-bold text-brand-cyan px-3 py-1 rounded-full">' +

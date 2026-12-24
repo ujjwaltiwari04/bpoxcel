@@ -17,7 +17,7 @@
       location: 'Gurugram',
       rating: 5,
       review: 'BPOXCEL is an absolute game-changer! I went from endlessly sending resumes to signing an offer letter with a major international BPO in just 72 hours. If you want results, this is the place to be!',
-      date: 'Verified Candidate',
+      date: 'Candidate',
       badge: 'Placed Candidate',
       avatarBg: 'from-cyan-600 to-teal-700'
     },
@@ -28,7 +28,7 @@
       location: 'Delhi NCR',
       rating: 5,
       review: 'After months of silence from other job boards, BPOXCEL got me three interviews in one week. I felt supported throughout the process. Absolute rockstars!',
-      date: 'Verified Candidate',
+      date: 'Candidate',
       badge: 'Placed Candidate',
       avatarBg: 'from-blue-600 to-cyan-600'
     },
@@ -39,7 +39,7 @@
       location: 'Gurugram',
       rating: 5,
       review: 'I loved how transparent and professional the recruitment process was. I landed a Customer Support Executive role in Gurugram within days.',
-      date: 'Verified Candidate',
+      date: 'Candidate',
       badge: 'Placed Candidate',
       avatarBg: 'from-indigo-500 to-blue-700'
     },
@@ -50,7 +50,7 @@
       location: 'Punjab',
       rating: 5,
       review: 'The team at BPOXCEL guided me smoothly from resume submission to interview scheduling. Their recruitment process was simple, fast and professional.',
-      date: 'Verified Candidate',
+      date: 'Candidate',
       badge: 'Placed Candidate',
       avatarBg: 'from-teal-500 to-emerald-600'
     }
@@ -123,11 +123,11 @@
     var safeReview = escapeHTML(rev.review);
 
     return (
-      '<article class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 flex flex-col transition-all duration-300 transform hover:-translate-y-1 group reveal active reveal-up">' +
+      '<article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-sm border border-gray-100 flex flex-col transition-all duration-300 transform hover:-translate-y-1 group reveal active reveal-up">' +
         '<div class="p-6 flex-grow flex flex-col justify-between">' +
           '<div>' +
             '<div class="flex items-center gap-3 mb-4">' +
-              '<div class="w-10 h-10 rounded-full bg-gradient-to-br ' + avatarBg + ' text-white flex items-center justify-center font-bold text-sm shadow-sm flex-shrink-0">' +
+              '<div class="w-10 h-10 rounded-full bg-brand-blue ' + avatarBg + ' text-white flex items-center justify-center font-bold text-sm shadow-sm flex-shrink-0">' +
                 initials +
               '</div>' +
               '<div class="min-w-0">' +
@@ -339,7 +339,7 @@
           rating: selectedRating,
           review: messageVal,
           date: 'Just now',
-          badge: 'Verified Candidate',
+          badge: 'Candidate',
           isUserSubmitted: true,
           avatarBg: 'from-brand-cyan to-brand-blue'
         };
