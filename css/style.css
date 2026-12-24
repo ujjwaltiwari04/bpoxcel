@@ -642,3 +642,8 @@ a:focus-visible, button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Headings on dark surfaces stay white (banner/policy/404/footer sections) */
+.text-white h1, .text-white h2, .text-white h3, .text-white h4,
+.bg-brand-blue h1, .bg-brand-blue h2, .bg-brand-blue h3, .bg-brand-blue h4,
+footer h1, footer h2, footer h3, footer h4 { color: #fff; }
