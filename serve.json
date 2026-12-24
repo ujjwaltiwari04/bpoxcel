@@ -15,6 +15,9 @@
     { "source": "/jobs-gurugram", "destination": "/jobs-gurugram.html" },
     { "source": "/jobs-faridabad", "destination": "/jobs-faridabad.html" },
     { "source": "/jobs-ghaziabad", "destination": "/jobs-ghaziabad.html" },
-    { "source": "/jobs-punjab", "destination": "/jobs-punjab.html" }
+    { "source": "/jobs-punjab", "destination": "/jobs-punjab.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/terms-of-service", "destination": "/terms-of-service.html" },
+    { "source": "/cookies-policy", "destination": "/cookies-policy.html" }
   ]
 }
