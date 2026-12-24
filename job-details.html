@@ -33,16 +33,16 @@
   <link rel="shortcut icon" href="images/favicon.webp" />
   <link rel="apple-touch-icon" href="images/favicon.webp" />
 
-  <!-- Google Fonts: Fraunces (display) + Inter (body) -->
+  <!-- Google Fonts: Poppins (original design) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://docs.google.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/tailwind.min.css?v=20261224c" />
-  <link rel="stylesheet" href="css/style.min.css?v=20261224c" />
-  <link rel="stylesheet" href="css/popup.min.css?v=20261224c" />
+  <link rel="stylesheet" href="css/tailwind.min.css?v=20261224d" />
+  <link rel="stylesheet" href="css/style.min.css?v=20261224d" />
+  <link rel="stylesheet" href="css/popup.min.css?v=20261224d" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,7 +64,7 @@
 }
   </script>
 </head>
-<body class="bg-gray-50/40 text-gray-800 antialiased min-h-screen flex flex-col font-sans has-sticky-bar">
+<body class="bg-gray-50/40 text-gray-800 antialiased min-h-screen flex flex-col font-sans">
 
   <!-- ============================================================
        NAVBAR — Identical to Main Site
@@ -91,7 +91,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div class="absolute left-0 mt-2 w-60 rounded-2xl bg-white shadow-sm border border-gray-100 p-1.5 nav-more-panel opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+          <div class="absolute left-0 mt-2 w-60 rounded-2xl bg-white shadow-xl border border-gray-100 p-1.5 nav-more-panel opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
             <a href="blog" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-brand-light hover:text-brand-cyan transition-colors rounded-xl">Blog &amp; Resources</a>
             <a href="success-stories" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-brand-light hover:text-brand-cyan transition-colors rounded-xl">Success Stories</a>
           </div>
@@ -125,7 +125,7 @@
             <a href="success-stories" class="text-sm font-medium text-gray-700 hover:text-brand-cyan transition-colors py-1">Success Stories</a>
           </div>
         </div>
-        <a href="contact" class="text-sm font-semibold text-brand-cyan border border-brand-cyan rounded-xl px-4 py-2 text-center hover:bg-brand-cyan hover:text-white transition-colors mt-2">Contact Us</a>
+        <a href="contact" class="text-sm font-semibold text-brand-cyan border border-brand-cyan rounded-full px-4 py-2 text-center hover:bg-brand-cyan hover:text-white transition-colors mt-2">Contact Us</a>
       </nav>
     </div>
   </header>
@@ -140,7 +140,7 @@
       <nav aria-label="Breadcrumb" class="flex items-center text-xs text-gray-500 font-medium overflow-x-auto whitespace-nowrap">
         <a href="/" class="hover:text-brand-cyan transition-colors">Home</a>
         <span class="mx-2 text-gray-300">/</span>
-        <a href="jobs" class="hover:text-brand-cyan transition-colors">Job Openings</a>
+        <a href="/jobs" class="hover:text-brand-cyan transition-colors">Job Openings</a>
         <span class="mx-2 text-gray-300">/</span>
         <span id="breadcrumb-role" class="text-gray-800 font-semibold truncate max-w-xs sm:max-w-md">Role Details</span>
       </nav>
@@ -186,7 +186,7 @@
           This position may have been filled, paused, or the link is expired. Please browse our current live vacancies below.
         </p>
         <div class="flex justify-center mb-10">
-          <a href="jobs" class="px-7 py-3 rounded-xl text-sm font-semibold text-white bg-brand-blue shadow-sm hover:shadow-md hover:opacity-95 transition-all">
+          <a href="/jobs" class="px-7 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-brand-cyan to-brand-blue shadow-sm hover:shadow-md hover:opacity-95 transition-all">
             Browse Live Openings &rarr;
           </a>
         </div>
@@ -203,23 +203,23 @@
       <!-- HERO HEADER CARD -->
       <section class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8 mb-8 relative overflow-hidden">
         <!-- Top Signature Gradient Stripe (Matching jobs.html) -->
-        <div class="absolute top-0 left-0 right-0 h-1 bg-brand-blue"></div>
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-cyan to-brand-blue"></div>
 
         <!-- Back Link & Badges Row -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <a href="jobs" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brand-cyan transition-colors">
+          <a href="/jobs" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brand-cyan transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             Back to Job Board
           </a>
 
           <div class="flex flex-wrap items-center gap-2">
-            <span id="job-badge-id" class="px-3 py-1 rounded-xl text-xs font-bold bg-cyan-50 text-brand-cyan border border-cyan-100">
+            <span id="job-badge-id" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-50 text-brand-cyan border border-cyan-100">
               Job Opening
             </span>
-            <span id="job-badge-category" class="px-3 py-1 rounded-xl text-xs font-semibold bg-gray-100 text-gray-700">
+            <span id="job-badge-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
               Department
             </span>
-            <span id="job-badge-status" class="px-3 py-1 rounded-xl text-xs font-bold border flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border-emerald-200">
+            <span id="job-badge-status" class="px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border-emerald-200">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Active Hiring
             </span>
           </div>
@@ -231,7 +231,6 @@
             <h1 id="job-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight mb-1.5">
               Role Title
             </h1>
-          <div class="mt-5 mb-2"><p class="no-fee-note"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.6-2A9.6 9.6 0 0112 21a9.6 9.6 0 01-8.6-11A12.6 12.6 0 0112 3a12.6 12.6 0 018.6 7z"/></svg><span>Candidates never pay us a fee. If anyone asks for money in our name, call us on <a class="underline" href="tel:+918588931044">+91 85889 31044</a>.</span></p></div>
             <p class="text-xs sm:text-sm text-gray-500 font-medium">
               Recruitment &amp; Talent Acquisition Partner: <span class="text-gray-800 font-semibold">BPOXCEL</span>
             </p>
@@ -239,7 +238,7 @@
 
           <!-- Apply CTA -->
           <div class="flex-shrink-0">
-            <button type="button" class="apply-popup-trigger px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-brand-blue hover:opacity-95 transition-all shadow-md hover:shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" class="apply-popup-trigger px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-brand-cyan to-brand-blue hover:opacity-95 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer">
               <span>Apply Now</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
@@ -263,7 +262,7 @@
           <!-- Salary -->
           <div class="bg-gray-50/70 p-4 rounded-xl border border-gray-100 flex items-start gap-3.5 overflow-hidden">
             <div class="w-10 h-10 rounded-lg bg-cyan-50 text-brand-cyan flex items-center justify-center flex-shrink-0 mt-0.5">
-              <span class="text-base font-bold leading-none" aria-hidden="true">&#8377;</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div class="min-w-0 flex-1">
               <p class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Compensation</p>
@@ -317,7 +316,7 @@
           </article>
 
           <!-- BOTTOM APPLICATION CARD -->
-          <div class="bg-gray-900 rounded-2xl p-8 sm:p-10 text-white text-center shadow-sm relative overflow-hidden">
+          <div class="bg-gradient-to-r from-gray-900 via-brand-blue to-gray-900 rounded-2xl p-8 sm:p-10 text-white text-center shadow-lg relative overflow-hidden">
             <div class="max-w-xl mx-auto">
               <h2 class="text-2xl sm:text-3xl font-extrabold mb-2.5 tracking-tight">
                 Apply for this Position
@@ -326,7 +325,7 @@
                 Submit your profile for review. Our recruitment specialists will evaluate your background and connect with you directly.
               </p>
               <div class="flex justify-center">
-                <button type="button" class="apply-popup-trigger px-9 py-3.5 rounded-xl text-sm font-bold text-gray-900 bg-white hover:bg-brand-cyan hover:text-white transition-all shadow-md cursor-pointer inline-flex items-center gap-2">
+                <button type="button" class="apply-popup-trigger px-9 py-3.5 rounded-full text-sm font-bold text-gray-900 bg-white hover:bg-brand-cyan hover:text-white transition-all shadow-md cursor-pointer inline-flex items-center gap-2">
                   <span>Submit Application</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </button>
@@ -378,7 +377,7 @@
             </div>
 
             <!-- Sidebar Full-Width Apply Button -->
-            <button type="button" class="apply-popup-trigger mt-6 w-full py-3 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-blue hover:opacity-95 transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" class="apply-popup-trigger mt-6 w-full py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-brand-cyan to-brand-blue hover:opacity-95 transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 cursor-pointer">
               <span>Apply Now</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
@@ -427,7 +426,7 @@
             <h3 class="text-xl font-bold text-gray-900">Similar Job Openings</h3>
             <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Explore more live vacancies across Delhi NCR</p>
           </div>
-          <a href="jobs" class="text-xs sm:text-sm font-semibold text-brand-cyan hover:text-brand-blue transition-colors">
+          <a href="/jobs" class="text-xs sm:text-sm font-semibold text-brand-cyan hover:text-brand-blue transition-colors">
             View All Openings &rarr;
           </a>
         </div>
@@ -436,7 +435,16 @@
 
     </div>
   </main>
-    <button type="button" class="apply-popup-trigger px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-blue shadow-md cursor-pointer flex-shrink-0">
+
+  <!-- ============================================================
+       MOBILE STICKY BOTTOM ACTION BAR (Single Apply Button)
+       ============================================================ -->
+  <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-5 py-3 flex items-center justify-between gap-4 shadow-2xl">
+    <div class="min-w-0 flex-1">
+      <p id="mobile-sticky-role" class="text-xs font-bold text-gray-900 truncate">Job Opening</p>
+      <p id="mobile-sticky-salary" class="text-[11px] text-brand-cyan font-semibold truncate">Compensation</p>
+    </div>
+    <button type="button" class="apply-popup-trigger px-6 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-brand-cyan to-brand-blue shadow-md cursor-pointer flex-shrink-0">
       Apply Now
     </button>
   </div>
@@ -471,14 +479,14 @@
           <!-- Mobile Number -->
           <div class="bpx-field">
             <label class="bpx-label" for="bpx-modal-phone">Phone Number <span class="bpx-required">*</span></label>
-            <input type="tel" inputmode="tel" class="bpx-input" id="bpx-modal-phone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />
+            <input type="tel" class="bpx-input" id="bpx-modal-phone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />
             <span class="bpx-error-msg" id="bpx-modal-phone-err">Please enter a valid phone number.</span>
           </div>
 
           <!-- Email (Optional) -->
           <div class="bpx-field">
             <label class="bpx-label" for="bpx-modal-email">Email Address <span style="color:#94a3b8;font-weight:400;">(Optional)</span></label>
-            <input type="email" inputmode="email" class="bpx-input" id="bpx-modal-email" name="email" placeholder="you@example.com" autocomplete="email" />
+            <input type="email" class="bpx-input" id="bpx-modal-email" name="email" placeholder="you@example.com" autocomplete="email" />
             <span class="bpx-error-msg" id="bpx-modal-email-err">Please enter a valid email address.</span>
           </div>
 
@@ -494,7 +502,7 @@
           <!-- Alignment Agreement Checkbox -->
           <div class="bpx-checkbox-field">
             <input type="checkbox" id="bpx-modal-agree" class="bpx-checkbox-input" required />
-            <label for="bpx-modal-agree" class="bpx-checkbox-label">I agree that BPOXCEL can contact me about this role and share my details with the relevant employer. See our <a href="privacy-policy" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="terms-of-service" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>
+            <label for="bpx-modal-agree" class="bpx-checkbox-label">I agree that BPOXCEL can contact me about suitable opportunities. See our <a href="/privacy-policy" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="/terms-of-service" target="_blank" rel="noopener" class="underline">Terms of Service</a>.</label>
           </div>
           <span class="bpx-error-msg" id="bpx-modal-agree-err">Please agree to proceed.</span>
 
@@ -638,13 +646,8 @@
   </button>
 
   <!-- Scripts -->
-  <script src="js/common.min.js?v=20261224c" defer></script>
-  <script src="js/job-details.min.js?v=20261224c" defer></script>
-  <script src="js/form-validation.js?v=20261224c" defer></script>
-  <nav class="sticky-action-bar" aria-label="Quick actions">
-    <button type="button" class="bar-apply apply-popup-trigger">Apply now</button>
-    <a class="bar-call" href="tel:+918588931044">Call us</a>
-    <a class="bar-wa" href="https://wa.me/918588931044" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </nav>
+  <script src="js/common.min.js?v=20261224d" defer></script>
+  <script src="js/job-details.min.js?v=20261224d" defer></script>
+  <script src="js/form-validation.js?v=20261224d" defer></script>
 </body>
 </html>
