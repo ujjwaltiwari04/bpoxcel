@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const filterButtons = document.querySelectorAll('.filter-btn');
         filterButtons.forEach(btn => {
           if (btn.getAttribute('data-filter') === normalized) {
-            btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-brand-cyan to-brand-blue text-white shadow-sm hover:shadow-md transition-all cursor-pointer';
+            btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-blue text-white shadow-sm hover:shadow-md transition-all cursor-pointer';
           } else {
             btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-gray-200 text-gray-600 hover:border-brand-cyan hover:text-brand-cyan transition-all cursor-pointer';
           }
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const filterButtons = document.querySelectorAll('.filter-btn');
       filterButtons.forEach(btn => {
         if (btn.getAttribute('data-filter') === 'all') {
-          btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-brand-cyan to-brand-blue text-white shadow-sm hover:shadow-md transition-all cursor-pointer';
+          btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-blue text-white shadow-sm hover:shadow-md transition-all cursor-pointer';
         } else {
           btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-gray-200 text-gray-600 hover:border-brand-cyan hover:text-brand-cyan transition-all cursor-pointer';
         }
@@ -344,7 +344,7 @@ function applyJobFilter(filterType) {
   const filterButtons = document.querySelectorAll('.filter-btn');
   filterButtons.forEach(btn => {
     if (btn.getAttribute('data-filter') === filterType) {
-      btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-brand-cyan to-brand-blue text-white shadow-sm hover:shadow-md transition-all cursor-pointer';
+      btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-brand-blue text-white shadow-sm hover:shadow-md transition-all cursor-pointer';
     } else {
       btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-gray-200 text-gray-600 hover:border-brand-cyan hover:text-brand-cyan transition-all cursor-pointer';
     }
@@ -477,7 +477,7 @@ function applyFilters() {
       if (currentSearchQuery || currentFilter !== 'all') {
         noJobs.innerHTML = `
           <p class="text-gray-500 text-sm">There are no relevant jobs according to your needs/skills.</p>
-          <button id="browse-all-jobs-btn" class="mt-4 inline-flex items-center gap-1.5 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-brand-cyan to-brand-blue hover:opacity-90 transition-opacity shadow-sm hover:shadow-md cursor-pointer">
+          <button id="browse-all-jobs-btn" class="mt-4 inline-flex items-center gap-1.5 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-brand-blue hover:opacity-90 transition-opacity shadow-sm hover:shadow-md cursor-pointer">
             Browse other Jobs &rarr;
           </button>
         `;
@@ -486,7 +486,7 @@ function applyFilters() {
         noJobs.innerHTML = `
           <p class="text-gray-400 text-sm">No openings at the moment. Check back soon for future openings.</p>
           <a href="contact.html"
-             class="mt-4 inline-block px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-brand-cyan to-brand-blue">
+             class="mt-4 inline-block px-6 py-3 rounded-xl text-sm font-semibold text-white bg-brand-blue">
             Contact Recruitment Team
           </a>
         `;
@@ -668,7 +668,7 @@ function createJobCard(job, index = 0) {
 
   return `
     <article class="job-card bg-white rounded-2xl border border-gray-100 shadow-sm card-hover overflow-hidden flex flex-col h-full cursor-pointer" data-job-id="${escapedJobNo}" data-role="${escapedRole}">
-      <div class="h-1 w-full bg-gradient-to-r from-brand-cyan to-brand-blue"></div>
+      <div class="h-1 w-full bg-brand-blue"></div>
       <div class="p-7 flex flex-col h-full">
         <div class="flex items-center justify-between mb-5">
           <span class="job-number text-xs font-bold text-brand-cyan px-3 py-1 rounded-full">

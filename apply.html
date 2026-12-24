@@ -32,10 +32,10 @@
   <link rel="shortcut icon" href="images/favicon.webp" />
   <link rel="apple-touch-icon" href="images/favicon.webp" />
 
-  <!-- Google Fonts — Poppins -->
+  <!-- Google Fonts: Fraunces (display) + Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tailwind.min.css" />
   <link rel="stylesheet" href="css/style.min.css" />
@@ -50,7 +50,7 @@
 
       <!-- Logo -->
       <a href="index.html" class="flex items-center">
-        <img src="images/logo.webp" alt="BPOXCEL – Empowering Talent, Accelerating Growth" class="h-16 w-auto object-contain" />
+        <img src="images/logo.webp" alt="BPOXCEL logo" class="h-16 w-auto object-contain" />
       </a>
 
       <!-- Desktop Navigation -->
@@ -67,12 +67,13 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div class="absolute left-0 mt-2 w-60 rounded-2xl bg-white shadow-xl border border-gray-100 p-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+          <div class="absolute left-0 mt-2 w-60 rounded-2xl bg-white shadow-sm border border-gray-100 p-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
             <a href="blog.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-brand-light hover:text-brand-cyan transition-colors rounded-xl">Blog &amp; Resources</a>
             <a href="success-stories.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-brand-light hover:text-brand-cyan transition-colors rounded-xl">Success Stories</a>
           </div>
         </div>
-        <a href="contact.html"         class="ml-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-brand-cyan to-brand-blue hover:opacity-90 transition-opacity shadow-sm hover:shadow-md">Contact Us</a>
+        <a href="tel:+918588931044" class="hidden lg:block text-sm font-semibold text-brand-blue whitespace-nowrap">Job seekers: +91 85889 31044</a>
+      <a href="contact.html"         class="ml-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-blue hover:opacity-90 transition-opacity shadow-sm hover:shadow-md">Contact Us</a>
       </nav>
 
       <!-- Hamburger button (mobile) -->
@@ -101,7 +102,7 @@
             <a href="success-stories.html" class="block text-sm text-gray-600 hover:text-brand-cyan py-1">Success Stories</a>
           </div>
         </div>
-        <a href="contact.html" class="mt-2 text-center text-sm font-semibold text-white bg-gradient-to-r from-brand-cyan to-brand-blue py-2.5 rounded-full shadow-sm">Contact Us</a>
+        <a href="contact.html" class="mt-2 text-center text-sm font-semibold text-white bg-brand-blue py-2.5 rounded-xl shadow-sm">Contact Us</a>
       </nav>
 
     </div>
@@ -115,7 +116,7 @@
       
       <!-- HERO SECTION -->
       <section class="text-center mb-8 sm:mb-10 fade-up">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-100 text-xs font-semibold text-brand-cyan mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-cyan-50 border border-cyan-100 text-xs font-semibold text-brand-cyan mb-4">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
@@ -124,13 +125,14 @@
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-blue tracking-tight mb-3">
           Find Your Next Career Opportunity
         </h1>
+          <div class="mt-5 mb-2"><p class="no-fee-note"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.6-2A9.6 9.6 0 0112 21a9.6 9.6 0 01-8.6-11A12.6 12.6 0 0112 3a12.6 12.6 0 018.6 7z"/></svg><span>Candidates never pay us a fee. If anyone asks for money in our name, call us on <a class="underline" href="tel:+918588931044">+91 85889 31044</a>.</span></p></div>
         <p class="text-sm sm:text-base text-gray-600 max-w-xl mx-auto leading-relaxed">
           Tell us a little about yourself and our recruitment team will connect you with suitable job opportunities.
         </p>
       </section>
 
       <!-- APPLICATION FORM CARD -->
-      <div id="form-card" class="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-100/80 p-6 sm:p-10 fade-up delay-1">
+      <div id="form-card" class="bg-white rounded-2xl border border-gray-100 shadow-sm shadow-gray-100/80 p-6 sm:p-10 fade-up delay-1">
         <form id="apply-form" novalidate autocomplete="on" class="space-y-6">
 
           <!-- 1. Full Name -->
@@ -160,7 +162,7 @@
                 🇮🇳 +91
               </div>
               <input 
-                type="tel" 
+                type="tel" inputmode="tel" 
                 id="mobile-number" 
                 name="mobile_number" 
                 placeholder="Enter your mobile number" 
@@ -181,7 +183,7 @@
               <span class="text-xs text-gray-400 font-normal">Optional</span>
             </div>
             <input 
-              type="email" 
+              type="email" inputmode="email" 
               id="email-address" 
               name="email_address" 
               placeholder="Enter your email address" 
@@ -325,10 +327,10 @@
                 class="mt-1 h-4 w-4 rounded border-gray-300 text-brand-cyan focus:ring-brand-cyan accent-brand-cyan cursor-pointer flex-shrink-0"
               />
               <span class="text-xs sm:text-sm text-gray-600 group-hover:text-gray-900 transition-colors">
-                By applying you agree to receive assistance for further alignments. See our <a href="privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.
+                I agree that BPOXCEL can contact me about roles that match my application and share my details with a relevant employer for a role I apply for. See our <a href="privacy-policy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a> and <a href="terms-of-service.html" target="_blank" rel="noopener" class="underline">Terms of Service</a>.
               </span>
             </label>
-            <p id="agree-assistance-err" class="hidden text-xs text-red-500 font-medium mt-1">Please agree to receive assistance for further alignments to proceed.</p>
+            <p id="agree-assistance-err" class="hidden text-xs text-red-500 font-medium mt-1">Please tick this box to proceed.</p>
           </div>
 
           <!-- SUBMIT BUTTON -->
@@ -337,7 +339,7 @@
               type="submit" 
               id="submit-btn" 
               disabled
-              class="w-full py-4 px-6 rounded-2xl font-bold text-white bg-gradient-to-r from-brand-cyan to-brand-blue opacity-50 cursor-not-allowed transition-all duration-200 shadow-lg shadow-cyan-900/10 flex items-center justify-center gap-2"
+              class="w-full py-4 px-6 rounded-2xl font-bold text-white bg-brand-blue opacity-50 cursor-not-allowed transition-all duration-200 shadow-sm shadow-cyan-900/10 flex items-center justify-center gap-2"
             >
               <svg id="submit-btn-spinner" class="hidden animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -354,7 +356,7 @@
       </div>
 
       <!-- SUCCESS STATE CARD (Initially Hidden) -->
-      <div id="success-card" class="hidden bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-100/80 p-8 sm:p-12 text-center fade-up">
+      <div id="success-card" class="hidden bg-white rounded-2xl border border-gray-100 shadow-sm shadow-gray-100/80 p-8 sm:p-12 text-center fade-up">
         <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-5 text-emerald-600 shadow-inner">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
@@ -369,7 +371,7 @@
         <div>
           <a 
             href="jobs.html" 
-            class="inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-brand-cyan to-brand-blue hover:opacity-90 transition shadow-md hover:shadow-lg text-sm"
+            class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl font-semibold text-white bg-brand-blue hover:opacity-90 transition shadow-md hover:shadow-sm text-sm"
           >
             Explore Current Jobs
           </a>
@@ -439,7 +441,7 @@
               <svg class="w-4 h-4 text-brand-cyan flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <a href="tel:8588931044" class="hover:text-brand-accent transition-colors">+91 8588931044</a>
+              <a href="tel:8588931044" class="hover:text-brand-accent transition-colors">Job seekers: +91 85889 31044</a><br /><a href="tel:+918800906081" class="hover:text-brand-accent transition-colors">Employers: +91 88009 06081</a>
             </li>
             <li class="flex items-center gap-3">
               <svg class="w-4 h-4 text-brand-cyan flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -452,7 +454,8 @@
       </div>
 
       <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-600">
-        <p>&copy; 2025 BPOXCEL. All rights reserved.</p>
+        <p class="footer-nofee">Candidates never pay us a fee. If anyone asks for money in our name, call us.</p>
+        <p>&copy; <span class="js-year">2026</span> BPOXCEL. All rights reserved.</p>
         <p class="mt-2"><a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a> &middot; <a href="terms-of-service.html" class="hover:text-white">Terms of Service</a> &middot; <a href="cookies-policy.html" class="hover:text-white">Cookies Policy</a></p>
         <p>Hiring Consultancy &amp; Recruitment Solutions | Gurugram, Delhi NCR, India</p>
       </div>
