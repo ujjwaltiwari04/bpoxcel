@@ -394,6 +394,18 @@
           clearFieldError(availSelect, 'avail-err');
         }
 
+        // 8b. Resume file (optional; if chosen it must be PDF/DOC/DOCX <= 5MB)
+        var resumeInput = document.getElementById('apply-resume');
+        var resumeFile = resumeInput && resumeInput.files && resumeInput.files[0];
+        if (resumeFile && window.BpxResume) {
+          var resumeCheck = window.BpxResume.validateFile(resumeFile);
+          if (!resumeCheck.ok) {
+            showError(resumeInput, 'apply-resume-err', resumeCheck.message);
+            isValid = false;
+            if (!firstErrorField) firstErrorField = resumeInput;
+          }
+        }
+
         // 9. Assistance Agreement Checkbox
         if (!agreeCheckbox || !agreeCheckbox.checked) {
           if (agreeErr) agreeErr.classList.remove('hidden');
@@ -446,6 +458,44 @@
         if (submitBtnText) submitBtnText.textContent = 'Submitting Application...';
         if (submitBtnSpinner) submitBtnSpinner.classList.remove('hidden');
 
+        // Resume upload first (optional). Failure never blocks the
+        // application: we note it and still submit the lead below.
+        var resumeWarning = '';
+        if (resumeFile && window.BpxResume) {
+          if (submitBtnText) submitBtnText.textContent = 'Uploading resume...';
+          var resumeResult = await window.BpxResume.uploadResume({
+            file: resumeFile,
+            name: nameVal,
+            phone: phoneVal,
+            email: emailVal,
+            city: locationVal,
+            jobId: params.job || '',
+            jobTitle: params.job || '',
+            turnstileContainerId: 'apply-turnstile',
+            onProgress: function (pct) {
+              if (submitBtnText) submitBtnText.textContent = 'Uploading resume... ' + pct + '%';
+            }
+          });
+          if (resumeResult.ok) {
+            applicationData.resume_id = resumeResult.id;
+            applicationData.resume_status = 'uploaded';
+          } else if (resumeResult.notConfigured) {
+            applicationData.resume_status = 'pending_whatsapp';
+            resumeWarning = 'Your application is received. Resume upload is opening soon — please WhatsApp your resume to +91 85889 31044 so we can process you faster.';
+          } else if (!resumeResult.skipped) {
+            applicationData.resume_status = 'upload_failed';
+            resumeWarning = 'Your application is received, but the resume upload did not go through. Please WhatsApp your resume to +91 85889 31044.';
+          }
+          if (submitBtnText) submitBtnText.textContent = 'Submitting Application...';
+        }
+        function showResumeWarning() {
+          var note = document.getElementById('success-resume-note');
+          if (note && resumeWarning) {
+            note.textContent = resumeWarning;
+            note.classList.remove('hidden');
+          }
+        }
+
         // If user has already submitted ANY job application within 1-week tenure:
         // Show application submitted success screen immediately without triggering Google Sheet!
         if (hasAlreadySubmitted(phoneVal)) {
@@ -453,6 +503,7 @@
             if (formCard) formCard.classList.add('hidden');
             if (successCard) {
               successCard.classList.remove('hidden');
+              showResumeWarning();
               successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
           }, 400);
@@ -467,6 +518,7 @@
             if (formCard) formCard.classList.add('hidden');
             if (successCard) {
               successCard.classList.remove('hidden');
+              showResumeWarning();
               successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
           }, 600);
@@ -486,6 +538,7 @@
             if (formCard) formCard.classList.add('hidden');
             if (successCard) {
               successCard.classList.remove('hidden');
+              showResumeWarning();
               successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
           })

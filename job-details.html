@@ -40,9 +40,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/tailwind.min.css?v=20261224d" />
-  <link rel="stylesheet" href="css/style.min.css?v=20261224d" />
-  <link rel="stylesheet" href="css/popup.min.css?v=20261224d" />
+  <link rel="stylesheet" href="css/tailwind.min.css?v=20261230" />
+  <link rel="stylesheet" href="css/style.min.css?v=20261230" />
+  <link rel="stylesheet" href="css/popup.min.css?v=20261230" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -497,6 +497,20 @@
           </div>
 
           <!-- Server Error Banner -->
+
+          <div class="bpx-field">
+            <label class="bpx-label" for="bpx-modal-resume">Upload Resume <span style="color:#94a3b8;font-weight:400;">(Optional)</span></label>
+            <label id="bpx-modal-resume-drop" for="bpx-modal-resume" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 12px;border:2px dashed #cbd5e1;border-radius:12px;cursor:pointer;text-align:center;background:#fff;">
+              <span style="font-size:14px;font-weight:600;color:#334155;">Tap to upload or drag your resume here</span>
+              <span id="bpx-modal-resume-name" style="font-size:12px;color:#94a3b8;">PDF, DOC or DOCX, up to 5 MB</span>
+            </label>
+            <input type="file" id="bpx-modal-resume" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none;" />
+            <span class="bpx-error-msg" id="bpx-modal-resume-err"></span>
+            <p id="bpx-modal-resume-note" class="hidden" style="font-size:12px;color:#64748b;margin-top:6px;"></p>
+            <div id="bpx-modal-turnstile" data-bpx-turnstile style="margin-top:10px;"></div>
+            <p style="font-size:12px;color:#94a3b8;margin-top:6px;">Candidates never pay us a fee. Your resume is stored privately and shared only with employers for suitable roles.</p>
+          </div>
+
           <div class="bpx-form-error" id="bpx-modal-error" role="alert">Something went wrong. Please try again.</div>
 
           <!-- Alignment Agreement Checkbox -->
@@ -528,6 +542,7 @@
             Thank you for applying.<br />
             Our recruitment team will review your profile and contact you shortly.
           </p>
+          <p id="bpx-modal-success-resume-note" style="display:none;font-size:13px;font-weight:600;color:#d97706;margin:0 0 12px;"></p>
           <button type="button" class="bpx-jobs-btn" id="bpx-modal-success-close">Close</button>
         </div>
       </div>
@@ -615,20 +630,6 @@
           </ul>
         </div>
       </div>
-
-      
-      <nav aria-label="Jobs by city" class="border-t border-gray-800 pt-8 pb-2 mb-2">
-        <h4 class="text-sm font-semibold text-white mb-4">Jobs by City</h4>
-        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <li><a href="jobs-gurugram" class="hover:text-brand-accent transition-colors">BPO jobs in Gurugram</a></li>
-          <li><a href="jobs-delhi" class="hover:text-brand-accent transition-colors">BPO jobs in Delhi</a></li>
-          <li><a href="jobs-noida" class="hover:text-brand-accent transition-colors">BPO jobs in Noida</a></li>
-          <li><a href="jobs-faridabad" class="hover:text-brand-accent transition-colors">BPO jobs in Faridabad</a></li>
-          <li><a href="jobs-ghaziabad" class="hover:text-brand-accent transition-colors">BPO jobs in Ghaziabad</a></li>
-          <li><a href="jobs-punjab" class="hover:text-brand-accent transition-colors">BPO jobs in Punjab</a></li>
-          <li><a href="jobs" class="hover:text-brand-accent transition-colors">All jobs in Delhi NCR</a></li>
-        </ul>
-      </nav>
 <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 text-xs text-gray-600">
         <p class="footer-nofee">Candidates never pay us a fee. If anyone asks for money in our name, call us.</p>
         <p>&copy; <span class="js-year">2026</span> BPOXCEL. All rights reserved.</p>
@@ -646,8 +647,9 @@
   </button>
 
   <!-- Scripts -->
-  <script src="js/common.min.js?v=20261224d" defer></script>
-  <script src="js/job-details.min.js?v=20261224d" defer></script>
-  <script src="js/form-validation.js?v=20261224d" defer></script>
+  <script src="js/common.min.js?v=20261230" defer></script>
+  <script src="js/job-details.min.js?v=20261230" defer></script>
+  <script src="js/form-validation.js?v=20261230" defer></script>
+  <script src="js/resume-upload.min.js?v=20261230" defer></script>
 </body>
 </html>

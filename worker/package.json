@@ -1,0 +1,1 @@
+{"name":"bpoxcel-resume-upload-worker","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev","test":"node test/run-tests.mjs"},"type":"module"}
