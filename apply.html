@@ -40,8 +40,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/tailwind.min.css?v=20261224d" />
-  <link rel="stylesheet" href="css/style.min.css?v=20261224d" />
+  <link rel="stylesheet" href="css/tailwind.min.css?v=20261230" />
+  <link rel="stylesheet" href="css/style.min.css?v=20261230" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -339,6 +339,27 @@
             <p id="avail-err" class="hidden text-xs text-red-500 font-medium mt-1">Please select your notice period / availability</p>
           </div>
 
+
+          <!-- Resume Upload (optional) -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="apply-resume" class="block text-sm font-semibold text-gray-800">
+                Upload Resume
+              </label>
+              <span class="text-xs text-gray-400 font-normal">Optional</span>
+            </div>
+            <label id="apply-resume-drop" for="apply-resume" class="flex flex-col items-center justify-center gap-1 w-full px-4 py-5 rounded-xl border-2 border-dashed border-gray-300 hover:border-brand-cyan cursor-pointer transition text-center bg-white">
+              <svg class="w-6 h-6 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <span class="text-sm font-semibold text-gray-700">Tap to upload or drag your resume here</span>
+              <span id="apply-resume-name" class="text-xs text-gray-400">PDF, DOC or DOCX, up to 5 MB</span>
+            </label>
+            <input type="file" id="apply-resume" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" />
+            <p id="apply-resume-err" class="hidden text-xs text-red-500 font-medium mt-1"></p>
+            <p id="apply-resume-note" class="hidden text-xs text-gray-500 mt-1.5"></p>
+            <div id="apply-turnstile" data-bpx-turnstile class="mt-3"></div>
+            <p class="text-xs text-gray-400 mt-1.5">Candidates never pay us a fee. Your resume is stored privately and shared only with employers for suitable roles.</p>
+          </div>
+
           <!-- SERVER ERROR BANNER -->
           <div id="server-error-banner" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-red-600 text-sm font-medium text-center">
             Unable to submit your application right now. Please try again.
@@ -396,6 +417,7 @@
         <p class="text-sm sm:text-base text-gray-600 max-w-md mx-auto mb-8 leading-relaxed">
           Thank you for sharing your details with BPOXCEL. Our recruitment team will review your profile and contact you regarding suitable opportunities.
         </p>
+        <p id="success-resume-note" class="hidden text-sm font-medium text-amber-600 max-w-md mx-auto mb-8"></p>
         <div>
           <a 
             href="/jobs" 
@@ -480,20 +502,6 @@
           </ul>
         </div>
       </div>
-
-      
-      <nav aria-label="Jobs by city" class="border-t border-gray-800 pt-8 pb-2 mb-2">
-        <h4 class="text-sm font-semibold text-white mb-4">Jobs by City</h4>
-        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <li><a href="jobs-gurugram" class="hover:text-brand-accent transition-colors">BPO jobs in Gurugram</a></li>
-          <li><a href="jobs-delhi" class="hover:text-brand-accent transition-colors">BPO jobs in Delhi</a></li>
-          <li><a href="jobs-noida" class="hover:text-brand-accent transition-colors">BPO jobs in Noida</a></li>
-          <li><a href="jobs-faridabad" class="hover:text-brand-accent transition-colors">BPO jobs in Faridabad</a></li>
-          <li><a href="jobs-ghaziabad" class="hover:text-brand-accent transition-colors">BPO jobs in Ghaziabad</a></li>
-          <li><a href="jobs-punjab" class="hover:text-brand-accent transition-colors">BPO jobs in Punjab</a></li>
-          <li><a href="jobs" class="hover:text-brand-accent transition-colors">All jobs in Delhi NCR</a></li>
-        </ul>
-      </nav>
 <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 text-xs text-gray-600">
         <p class="footer-nofee">Candidates never pay us a fee. If anyone asks for money in our name, call us.</p>
         <p>&copy; <span class="js-year">2026</span> BPOXCEL. All rights reserved.</p>
@@ -510,9 +518,10 @@
     </svg>
   </button>
 
-  <script src="js/common.min.js?v=20261224d" defer></script>
-  <script src="js/main.min.js?v=20261224d" defer></script>
-  <script src="js/apply.min.js?v=20261224d" defer></script>
-  <script src="js/form-validation.js?v=20261224d" defer></script>
+  <script src="js/common.min.js?v=20261230" defer></script>
+  <script src="js/main.min.js?v=20261230" defer></script>
+  <script src="js/apply.min.js?v=20261230" defer></script>
+  <script src="js/form-validation.js?v=20261230" defer></script>
+  <script src="js/resume-upload.min.js?v=20261230" defer></script>
 </body>
 </html>

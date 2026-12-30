@@ -1047,7 +1047,7 @@
     }
 
     if (form) {
-      form.addEventListener('submit', function (e) {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
 
         var errorBanner = document.getElementById('bpx-modal-error');
@@ -1089,10 +1089,55 @@
           if (agreeErr) agreeErr.classList.remove('bpx-show');
         }
 
+        // Resume file (optional; if chosen it must be PDF/DOC/DOCX <= 5MB)
+        var resumeInput = document.getElementById('bpx-modal-resume');
+        var resumeFile = resumeInput && resumeInput.files && resumeInput.files[0];
+        if (resumeFile && window.BpxResume) {
+          var resumeCheck = window.BpxResume.validateFile(resumeFile);
+          if (!resumeCheck.ok) {
+            var resumeErr = document.getElementById('bpx-modal-resume-err');
+            if (resumeErr) { resumeErr.textContent = resumeCheck.message; resumeErr.classList.add('bpx-show'); }
+            valid = false;
+          }
+        }
+
         if (!valid) return;
 
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span class="bpx-spinner"></span> Submitting Application\u2026';
+
+        // Resume upload first (optional, tagged with this job).
+        // Failure never blocks the application lead below.
+        var resumeWarning = '';
+        var resumeId = '';
+        var resumeStatus = '';
+        if (resumeFile && window.BpxResume) {
+          submitBtn.innerHTML = '<span class="bpx-spinner"></span> Uploading resume\u2026';
+          var resumeResult = await window.BpxResume.uploadResume({
+            file: resumeFile,
+            name: nameEl.value.trim(),
+            phone: phoneEl.value.trim(),
+            email: emailEl ? emailEl.value.trim() : '',
+            city: locEl.value.trim(),
+            jobId: currentJob ? (getValue(currentJob, 'JobNo') || getValue(currentJob, 'Job No') || getValue(currentJob, 'Job ID') || '') : '',
+            jobTitle: currentJob ? getValue(currentJob, 'Role', '') : '',
+            turnstileContainerId: 'bpx-modal-turnstile',
+            onProgress: function (pct) {
+              submitBtn.innerHTML = '<span class="bpx-spinner"></span> Uploading resume\u2026 ' + pct + '%';
+            }
+          });
+          if (resumeResult.ok) {
+            resumeId = resumeResult.id;
+            resumeStatus = 'uploaded';
+          } else if (resumeResult.notConfigured) {
+            resumeStatus = 'pending_whatsapp';
+            resumeWarning = 'Your application is received. Resume upload is opening soon \u2014 please WhatsApp your resume to +91 85889 31044.';
+          } else if (!resumeResult.skipped) {
+            resumeStatus = 'upload_failed';
+            resumeWarning = 'Your application is received, but the resume upload did not go through. Please WhatsApp your resume to +91 85889 31044.';
+          }
+          submitBtn.innerHTML = '<span class="bpx-spinner"></span> Submitting Application\u2026';
+        }
 
         var lookingForText = jobEl ? jobEl.value.trim() : (currentJob ? getValue(currentJob, 'Role') : 'Job Application');
         var candidatePhone = phoneEl.value.trim();
@@ -1102,6 +1147,11 @@
           var successView = document.getElementById('bpx-modal-success-view');
           if (formView) formView.style.display = 'none';
           if (successView) successView.style.display = 'block';
+          var resumeNote = document.getElementById('bpx-modal-success-resume-note');
+          if (resumeNote && resumeWarning) {
+            resumeNote.textContent = resumeWarning;
+            resumeNote.style.display = 'block';
+          }
           if (skipMark !== true) {
             markAsSubmitted(candidatePhone);
           }
@@ -1137,7 +1187,9 @@
           pageSource: sourcePageVal,
           page_source: sourcePageVal,
           pageUrl: window.location.href,
-          url: window.location.href
+          url: window.location.href,
+          resume_id: resumeId,
+          resume_status: resumeStatus
         };
 
         fetch(APPS_SCRIPT_URL, {

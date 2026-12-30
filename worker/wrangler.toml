@@ -1,0 +1,32 @@
+# BPOXCEL resume upload Worker.
+# Deploy steps are in README.md. Secrets are NEVER stored in this file:
+#   wrangler secret put ADMIN_TOKEN
+#   wrangler secret put TURNSTILE_SECRET
+
+name = "bpoxcel-resume-upload"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Retention sweep: daily at 02:30 UTC (08:00 IST).
+[triggers]
+crons = ["30 2 * * *"]
+
+[vars]
+# Comma-separated origins allowed to call /upload from a browser.
+ALLOWED_ORIGINS = "https://bpoxcel.com,https://www.bpoxcel.com,http://localhost:8000,http://127.0.0.1:8000"
+# Resumes older than this are auto-deleted (R2 object + D1 row).
+RETENTION_DAYS = "365"
+# 5 MB.
+MAX_FILE_BYTES = "5242880"
+
+# Private bucket — do NOT enable public access / r2.dev subdomain.
+[[r2_buckets]]
+binding = "RESUMES"
+bucket_name = "bpoxcel-resumes"
+
+# After `wrangler d1 create bpoxcel-db`, paste the printed database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "bpoxcel-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
